@@ -55,7 +55,7 @@ public final class Defs {
         public List<JsonObject> events = new ArrayList<>();
     }
     public static class DropDef { public String item; public int min = 1, max = 1; public float chance = 1f; }
-    public static class SpawnDef { public String biomes = "#minecraft:is_overworld"; public int weight = 10, min = 1, max = 2; public String place = "ground"; public boolean any_light = false; public int min_y = -64, max_y = 320; }
+    public static class SpawnDef { public JsonElement biomes = null; public int weight = 10, min = 1, max = 2; public String place = "ground"; public boolean any_light = false; public int min_y = -64, max_y = 320; }
 
     public static class MobDef {
         public String id, name_en, name_ja, category = "normal", movement = "ground", wiki = "";
