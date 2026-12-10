@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#minecraft:is_ocean",
+ "spawners": {
+  "type": "corekeeper:atlantean_worm",
+  "weight": 6,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

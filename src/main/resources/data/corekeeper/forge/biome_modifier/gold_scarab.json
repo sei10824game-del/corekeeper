@@ -1,0 +1,13 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:desert",
+  "minecraft:badlands"
+ ],
+ "spawners": {
+  "type": "corekeeper:gold_scarab",
+  "weight": 2,
+  "minCount": 1,
+  "maxCount": 1
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": "#minecraft:is_nether",
+ "spawners": {
+  "type": "corekeeper:sulfur_worm",
+  "weight": 8,
+  "minCount": 1,
+  "maxCount": 2
+ }
+}

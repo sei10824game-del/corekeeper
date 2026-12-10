@@ -1,0 +1,12 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:lush_caves"
+ ],
+ "spawners": {
+  "type": "corekeeper:big_hive_larva",
+  "weight": 5,
+  "minCount": 1,
+  "maxCount": 2
+ }
+}

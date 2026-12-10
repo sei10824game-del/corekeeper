@@ -129,8 +129,12 @@ def main():
         jdump(os.path.join(AS, 'models', 'item', f'{i}_spawn_egg.json'), {'parent': 'minecraft:item/template_spawn_egg'})
         sp = m.get('spawn')
         if sp:
-            jdump(os.path.join(DT, 'forge', 'biome_modifier', f'{i}.json'), {'type': 'forge:add_spawns', 'biomes': sp.get('biomes', '#minecraft:is_overworld'),
-                  'spawners': {'type': f'corekeeper:{i}', 'weight': sp.get('weight', 10), 'minCount': sp.get('min', 1), 'maxCount': sp.get('max', 2)}})
+            b = sp.get('biomes') or '#minecraft:is_overworld'
+            groups = [b] if isinstance(b, str) else ([[x for x in b if not x.startswith('#')]] if any(not x.startswith('#') for x in b) else []) + [x for x in b if x.startswith('#')]
+            for gi, g in enumerate(groups):
+                if g == []: continue
+                jdump(os.path.join(DT, 'forge', 'biome_modifier', f'{i}.json' if gi == 0 else f'{i}_{gi}.json'), {'type': 'forge:add_spawns', 'biomes': g,
+                      'spawners': {'type': f'corekeeper:{i}', 'weight': sp.get('weight', 10), 'minCount': sp.get('min', 1), 'maxCount': sp.get('max', 2)}})
     tex_dir = os.path.join(AS, 'textures', 'item'); os.makedirs(tex_dir, exist_ok=True)
     for i, w in weapons.items():
         en[f'item.corekeeper.{i}'] = w.get('name_en', i); ja[f'item.corekeeper.{i}'] = w.get('name_ja', w.get('name_en', i))

@@ -1,0 +1,14 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:beach",
+  "minecraft:warm_ocean",
+  "minecraft:river"
+ ],
+ "spawners": {
+  "type": "corekeeper:bubble_crab",
+  "weight": 8,
+  "minCount": 2,
+  "maxCount": 3
+ }
+}
