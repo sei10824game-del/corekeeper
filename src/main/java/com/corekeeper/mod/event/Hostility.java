@@ -22,7 +22,7 @@ public class Hostility {
     public void onJoin(EntityJoinLevelEvent ev) {
         if (ev.getLevel().isClientSide() || !(ev.getEntity() instanceof Mob m) || m instanceof CKMob) return;
         if (m.getTags().contains("ck_hostile")) return; m.addTag("ck_hostile");
-        m.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(m, CKMob.class, 10, true, false, e -> !(((CKMob) e).ownerUUID != null && false)));
+        m.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(m, CKMob.class, 10, true, false, null));
         if (m instanceof PathfinderMob pm && m.goalSelector.getAvailableGoals().stream().noneMatch(w -> w.getGoal() instanceof MeleeAttackGoal || w.getGoal() instanceof RangedAttackGoal || w.getGoal() instanceof RangedBowAttackGoal || w.getGoal() instanceof RangedCrossbowAttackGoal))
             m.goalSelector.addGoal(3, new MeleeAttackGoal(pm, 1.2, true));
     }
