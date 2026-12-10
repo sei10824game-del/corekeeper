@@ -1,0 +1,119 @@
+{
+ "name_en": "Solarite Crossbow",
+ "name_ja": "ソラライトのクロスボウ",
+ "kind": "crossbow",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 13.3,
+ "speed": 0.8,
+ "reach": 0,
+ "durability": 257,
+ "enchantability": 12,
+ "use_cooldown": 14,
+ "palette": [
+  "#ffb020",
+  "#fff0a0",
+  "#8a4a10",
+  "#5a2a08",
+  "#ff6010"
+ ],
+ "desc_en": "A crossbow of sun-forged solarite, quick to reload. Left-click: Piercing Shot - charge 1s for a blazing bolt that pierces enemies.",
+ "desc_ja": "太陽で鍛えたソラライトのクロスボウ。装填が速い。左クリック：ピアシングショット - 1秒溜めて敵を貫く灼熱のボルトを放つ。",
+ "wiki": "Rare bow, lvl 16, 209-255 dmg, 1.43 attacks/s, +7-8% crit, +18-22% phys range dmg. Fires Solarite Bolts. Secondary: Piercing Shot (1s).",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 2.4,
+   "color": "#ffb020",
+   "style": "arrow",
+   "size": 0.25,
+   "gravity": 0.006,
+   "life": 40,
+   "trail": "minecraft:small_flame"
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.shoot",
+   "pitch": 1.1,
+   "vol": 1.0
+  }
+ ],
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "effect_self",
+   "effect": "minecraft:slowness",
+   "dur": 22,
+   "amp": 1
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.loading_start",
+   "pitch": 1.0,
+   "vol": 1.0
+  },
+  {
+   "from": 0,
+   "to": 19,
+   "every": 3,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ffc040",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 0.8,
+   "dy": 1.3,
+   "n": 4,
+   "spread": 0.35,
+   "pspeed": 0
+  },
+  {
+   "t": 19,
+   "do": "particles",
+   "particle": "minecraft:flash",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 20,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 3.0,
+   "dmg": 1.3,
+   "pierce": 8,
+   "color": "#ffd060",
+   "style": "arrow",
+   "size": 0.32,
+   "gravity": 0.003,
+   "life": 40,
+   "trail": "minecraft:flame"
+  },
+  {
+   "t": 20,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.shoot",
+   "pitch": 0.7,
+   "vol": 1.0
+  },
+  {
+   "t": 20,
+   "do": "particles",
+   "particle": "minecraft:flame",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 8,
+   "spread": 0.12,
+   "pspeed": 0.02
+  }
+ ]
+}

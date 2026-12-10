@@ -1,0 +1,94 @@
+{
+ "name_en": "Stone Mortar",
+ "name_ja": "石の迫撃砲",
+ "kind": "cannon",
+ "look": "straight",
+ "rarity": "uncommon",
+ "damage": 8.5,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 250,
+ "enchantability": 12,
+ "use_cooldown": 12,
+ "palette": [
+  "#8a8a80",
+  "#c0c0b8",
+  "#5a4a3a",
+  "#4a4a44",
+  "#ff8040"
+ ],
+ "desc_en": "Lobs an explosive stone shell up to 7 blocks in an arc over obstacles. The shell scatters slightly and explodes on landing.",
+ "desc_ja": "爆発する石の砲弾を最大7ブロック先まで放物線を描いて撃ち出す。着弾地点は少しばらけ、着地と同時に爆発する。",
+ "wiki": "Uncommon gun, lvl 7, direct 10-12 + explosive 49-59 dmg, mining 11, 1.67 attacks/s. Aims up to 7 tiles away, shots scatter up to 1 tile. Landing impact + separate explosion. Lob targets the aimed enemy (or arcs along look).",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 0.75,
+   "lob": true,
+   "flight": 22,
+   "gravity": 0.045,
+   "dmg": 0.2,
+   "color": "#8a8a80",
+   "style": "blob",
+   "size": 0.45,
+   "life": 60,
+   "trail": "minecraft:smoke",
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "aoe",
+     "radius": 1.6,
+     "dmg": 1.0,
+     "kb": 0.7,
+     "kb_up": 0.35,
+     "particle": "minecraft:explosion",
+     "n": 4
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:explosion",
+     "n": 3,
+     "spread": 0.48
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "dust",
+     "color": "#8a8a80",
+     "psize": 1.5,
+     "n": 16,
+     "spread": 0.8
+    },
+    {
+     "t": 0,
+     "do": "sound",
+     "id": "minecraft:entity.generic.explode",
+     "pitch": 1.0,
+     "vol": 1.0
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.firework_rocket.launch",
+   "pitch": 0.6,
+   "vol": 1.0
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:smoke",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 6,
+   "spread": 0.12,
+   "pspeed": 0.02
+  }
+ ]
+}

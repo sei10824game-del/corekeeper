@@ -1,0 +1,66 @@
+{
+ "name_en": "Scarlet Sword",
+ "name_ja": "真紅石の剣",
+ "kind": "sword",
+ "look": "straight",
+ "rarity": "uncommon",
+ "damage": 9.5,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 525,
+ "enchantability": 10,
+ "use_cooldown": 20,
+ "palette": [
+  "#d0303a",
+  "#ff8080",
+  "#3a2224",
+  "#8a1a22",
+  "#ff4050"
+ ],
+ "desc_en": "A great weapon for slaying foes. +8% critical hit chance.",
+ "desc_ja": "敵を倒すための優れた武器。会心率+8%。",
+ "wiki": "CK lvl 9, 147-179 dmg, 2.50/s. Lv9, 4 Iron Bars + 10 Scarlet Bars at the Scarlet Anvil. 147-179 dmg, 2.5 atk/s, 350 dur, +8-16% crit chance.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ff4050",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 7,
+   "spread": 0.6,
+   "spread_y": 0.25
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "chance": 0.08,
+   "at": "target",
+   "radius": 0.6,
+   "height": 2,
+   "dmg": 1.5,
+   "kb": 0,
+   "kb_up": 0,
+   "max_targets": 1,
+   "particle": "minecraft:crit",
+   "n": 10,
+   "sound": "minecraft:entity.player.attack.crit"
+  }
+ ],
+ "use_events": []
+}

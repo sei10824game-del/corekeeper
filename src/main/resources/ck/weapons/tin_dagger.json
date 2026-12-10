@@ -1,0 +1,49 @@
+{
+ "name_en": "Tin Dagger",
+ "name_ja": "スズのダガー",
+ "kind": "dagger",
+ "look": "straight",
+ "rarity": "common",
+ "damage": 6.0,
+ "speed": 2.4,
+ "reach": 0,
+ "durability": 600,
+ "enchantability": 10,
+ "use_cooldown": 20,
+ "palette": [
+  "#a9b4bf",
+  "#e6eef4",
+  "#3e3e4c",
+  "#7c8794",
+  "#cfd8e0"
+ ],
+ "desc_en": "A small blade that allows for quick stabs.",
+ "desc_ja": "素早く突ける小さな刃。",
+ "wiki": "CK lvl 5, 74-90 dmg, 3.33/s. Lv5 dagger, 7 Tin Bars at the Tin Anvil. 74-90 dmg, 3.33 atk/s, 400 dur. No effects.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.15
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#cfd8e0",
+   "psize": 0.9,
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.2
+  }
+ ],
+ "hit_events": [],
+ "use_events": []
+}

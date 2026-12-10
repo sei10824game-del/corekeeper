@@ -1,0 +1,82 @@
+{
+ "name_en": "Ritual Dagger",
+ "name_ja": "儀式用ダガー",
+ "kind": "dagger",
+ "look": "crystal",
+ "rarity": "epic",
+ "damage": 8.5,
+ "speed": 2.4,
+ "reach": 0,
+ "durability": 700,
+ "enchantability": 14,
+ "use_cooldown": 20,
+ "palette": [
+  "#5ad0e8",
+  "#d8ffff",
+  "#6a1a1a",
+  "#8a8a90",
+  "#3080ff"
+ ],
+ "desc_en": "This unusual dagger is made from a big gemstone shard. There are dark red spots on the handle. Emits blue glow, +5% crit chance, +13% crit damage.",
+ "desc_ja": "大きな宝石の欠片で作られた奇妙なダガー。柄には暗赤色の染みがある。青く光り、会心率+5%、会心ダメージ+13%。",
+ "wiki": "CK lvl 9, 124-150 dmg, 3.33/s. Lv9 epic dagger. Crafted from 15 Iron Bars + 3 Ancient Gemstones at the Hive Mother statue (The Hive Mother boss, Larva Hive). 124-150 dmg, 3.33 atk/s, 467 dur, +2-3 blue glow (light radius -> Night Vision while swinging + glow particles), +5-9% crit chance, +13-25% crit damage (crit x1.63).",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.15
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#5ad0e8",
+   "psize": 0.9,
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.2
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:glow",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.3,
+   "n": 2,
+   "spread": 0.3
+  },
+  {
+   "t": 0,
+   "do": "effect_self",
+   "effect": "minecraft:night_vision",
+   "dur": 260,
+   "amp": 0
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "chance": 0.05,
+   "at": "target",
+   "radius": 0.6,
+   "height": 2,
+   "dmg": 1.63,
+   "kb": 0,
+   "kb_up": 0,
+   "max_targets": 1,
+   "particle": "minecraft:crit",
+   "n": 10,
+   "sound": "minecraft:entity.player.attack.crit"
+  }
+ ],
+ "use_events": []
+}

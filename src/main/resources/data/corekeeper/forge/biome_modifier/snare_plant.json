@@ -1,0 +1,13 @@
+{
+ "type": "forge:add_spawns",
+ "biomes": [
+  "minecraft:lush_caves",
+  "minecraft:jungle"
+ ],
+ "spawners": {
+  "type": "corekeeper:snare_plant",
+  "weight": 4,
+  "minCount": 1,
+  "maxCount": 2
+ }
+}

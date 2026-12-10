@@ -1,0 +1,93 @@
+{
+ "name_en": "Slippery Slime Sword",
+ "name_ja": "すべりやすいスライムの剣",
+ "kind": "sword",
+ "look": "broad",
+ "rarity": "epic",
+ "damage": 12.0,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 525,
+ "enchantability": 14,
+ "use_cooldown": 20,
+ "palette": [
+  "#3a8ae8",
+  "#9ad0ff",
+  "#2a3a5a",
+  "#7a4ad8",
+  "#60b0ff"
+ ],
+ "desc_en": "A blue variant of the slime sword. It sometimes spreads slime onto your enemies that makes them slide around. +6% crit chance, 37% chance to apply slippery movement.",
+ "desc_ja": "スライムの剣の青い変種。敵にスライムを塗りつけて滑らせることがある。会心率+6%、37%で敵を滑らせる。",
+ "wiki": "CK lvl 13, 207-253 dmg, 2.50/s. Lv13 epic. Drops from Morpha the Aquatic Mass (Sunken Sea slime boss, 10.3%). 207-253 dmg, 2.5 atk/s, 350 dur, +6-8% crit chance, +37-52% chance on hit to apply slippery movement. Slippery modelled as a big frictionless shove (kb 1.1, no lift) + brief Slowness-free slide particles.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#60b0ff",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 6,
+   "spread": 0.6,
+   "spread_y": 0.25
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "minecraft:dripping_water",
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 4,
+   "spread": 0.5
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "chance": 0.06,
+   "at": "target",
+   "radius": 0.6,
+   "height": 2,
+   "dmg": 1.5,
+   "kb": 0,
+   "kb_up": 0,
+   "max_targets": 1,
+   "particle": "minecraft:crit",
+   "n": 10,
+   "sound": "minecraft:entity.player.attack.crit"
+  },
+  {
+   "t": 0,
+   "do": "aoe",
+   "at": "target",
+   "radius": 0.5,
+   "height": 2,
+   "dmg_abs": 0,
+   "kb": 1.1,
+   "kb_up": 0,
+   "effect": "minecraft:glowing",
+   "dur": 40,
+   "amp": 0,
+   "chance": 0.37,
+   "particle": "dust",
+   "n": 12,
+   "color": "#60b0ff"
+  }
+ ],
+ "use_events": []
+}

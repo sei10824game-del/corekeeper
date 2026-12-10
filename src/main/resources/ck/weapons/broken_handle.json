@@ -1,0 +1,69 @@
+{
+ "name_en": "Broken Handle",
+ "name_ja": "壊れた柄",
+ "kind": "dagger",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 8.0,
+ "speed": 1.8,
+ "reach": 0,
+ "durability": 525,
+ "enchantability": 14,
+ "use_cooldown": 20,
+ "palette": [
+  "#8e949c",
+  "#cdd2d8",
+  "#4a3a6a",
+  "#d4a017",
+  "#40d8ff"
+ ],
+ "desc_en": "A piece of an ancient weapon. Even though it's only the handle it already feels mysteriously balanced in your hand. +31 max health. Part of Rune Song.",
+ "desc_ja": "古代の武器の欠片。柄だけなのに不思議と手になじむ。最大体力+31。ルーンソングの素材。",
+ "wiki": "CK lvl 10, 117-141 dmg, 2.50/s. Lv10 rare sword. Drops from Azeos the Sky Titan (10%), The Hive Mother (4%), Locked Scarlet Chests, Large Maze ancient chest. 117-141 dmg, 2.5 atk/s, 350 dur, +31-62 max health. Crafting part of legendary Rune Song (with Chipped Blade + Clear Gemstone). Max-health bonus approximated: each hit grants a short Absorption I (no attribute modifier event available).",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#cdd2d8",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 4,
+   "spread": 0.6,
+   "spread_y": 0.25
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "minecraft:enchant",
+   "at": "self",
+   "ahead": 1.2,
+   "dy": 1.2,
+   "n": 6,
+   "spread": 0.4
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "effect_self",
+   "effect": "minecraft:absorption",
+   "dur": 200,
+   "amp": 0,
+   "chance": 0.25
+  }
+ ],
+ "use_events": []
+}

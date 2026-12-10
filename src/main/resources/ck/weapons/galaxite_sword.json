@@ -1,0 +1,76 @@
+{
+ "name_en": "Galaxite Sword",
+ "name_ja": "ガラクサイトの剣",
+ "kind": "sword",
+ "look": "crystal",
+ "rarity": "rare",
+ "damage": 13.0,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 525,
+ "enchantability": 14,
+ "use_cooldown": 20,
+ "palette": [
+  "#38c8a0",
+  "#c0fff0",
+  "#1a2a3a",
+  "#207a80",
+  "#ffffff"
+ ],
+ "desc_en": "An otherworldly weapon for slaying foes. +36% critical hit damage.",
+ "desc_ja": "敵を倒すための異世界の武器。会心ダメージ+36%。",
+ "wiki": "CK lvl 14, 224-272 dmg, 2.50/s. Lv14 rare, 24 Galaxite Bars at the Galaxite Anvil (Shimmering Frontier). 224-272 dmg, 2.5 atk/s, 350 dur, +36-47% crit damage (base 10% crit modelled, crit x1.86).",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#60f0c8",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 8,
+   "spread": 0.6,
+   "spread_y": 0.25
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "minecraft:end_rod",
+   "at": "self",
+   "ahead": 1.5,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.5
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "chance": 0.1,
+   "at": "target",
+   "radius": 0.6,
+   "height": 2,
+   "dmg": 1.86,
+   "kb": 0,
+   "kb_up": 0,
+   "max_targets": 1,
+   "particle": "minecraft:crit",
+   "n": 10,
+   "sound": "minecraft:entity.player.attack.crit"
+  }
+ ],
+ "use_events": []
+}

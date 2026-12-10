@@ -1,0 +1,99 @@
+{
+ "name_en": "Scrapzooka",
+ "name_ja": "スクラップバズーカ",
+ "kind": "cannon",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 12.5,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 250,
+ "enchantability": 12,
+ "use_cooldown": 30,
+ "palette": [
+  "#8a6a4a",
+  "#c0a080",
+  "#5a4030",
+  "#4a3a2a",
+  "#ff6020"
+ ],
+ "desc_en": "A crude scrap rocket launcher (formerly the Hand Mortar). Fires an explosive shell that blasts everything nearby. The kick pushes you back.",
+ "desc_ja": "スクラップ製の粗末なロケットランチャー（旧ハンドモーター）。周囲を吹き飛ばす爆発弾を撃つ。反動で後ろに押される。",
+ "wiki": "Rare gun, lvl 8, direct 25-29 + explosive 161-195 dmg (radius 1.5 tiles), mining 364, 0.67 attacks/s. Firing pushes you backward. Found in Larva Hive Chest (Clay Caves Trap Puzzle). Upgrade: Shellzooka.",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 1.1,
+   "dmg": 0.15,
+   "color": "#a08060",
+   "style": "blob",
+   "size": 0.4,
+   "life": 40,
+   "gravity": 0.01,
+   "trail": "minecraft:smoke",
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "aoe",
+     "radius": 1.8,
+     "dmg": 1.0,
+     "kb": 0.7,
+     "kb_up": 0.35,
+     "particle": "minecraft:explosion",
+     "n": 5
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:explosion",
+     "n": 3,
+     "spread": 0.54
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "dust",
+     "color": "#ff8030",
+     "psize": 1.5,
+     "n": 16,
+     "spread": 0.9
+    },
+    {
+     "t": 0,
+     "do": "sound",
+     "id": "minecraft:entity.generic.explode",
+     "pitch": 1.0,
+     "vol": 1.0
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "move",
+   "dir": "away",
+   "speed": 0.6,
+   "vy": 0.15
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:large_smoke",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 8,
+   "spread": 0.12,
+   "pspeed": 0.02
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.firework_rocket.launch",
+   "pitch": 0.7,
+   "vol": 1.0
+  }
+ ]
+}

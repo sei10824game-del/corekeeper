@@ -1,0 +1,45 @@
+{
+ "name_en": "Galaxite Chakram",
+ "name_ja": "ギャラクサイトのチャクラム",
+ "kind": "chakram",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 11.2,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 375,
+ "enchantability": 12,
+ "use_cooldown": 8,
+ "palette": [
+  "#40d0c0",
+  "#c0fff0",
+  "#2a5a6a",
+  "#1a3a4a",
+  "#ff60e0"
+ ],
+ "desc_en": "A spinning blade of galaxite that ricochets off walls up to four times, able to strike the same foe again. Deals heavy critical damage.",
+ "desc_ja": "ギャラクサイトの回転刃。壁で最大4回跳ね返り、同じ敵に何度も当たる。クリティカルダメージが高い。",
+ "wiki": "Rare range weapon, lvl 14, 108-132 dmg, 2.5 attacks/s, durability 375, +39-52% crit dmg. Projectile bounces off walls up to 4 times and can hit the same enemy again; no tile damage, no pierce. Same-enemy re-hit after bounce not supported (each projectile hits a target once).",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 1.3,
+   "color": "#60f0e0",
+   "style": "shard",
+   "size": 0.35,
+   "life": 60,
+   "bounce": 4,
+   "trail": "minecraft:end_rod"
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.player.attack_sweep",
+   "pitch": 1.6,
+   "vol": 0.7
+  }
+ ]
+}

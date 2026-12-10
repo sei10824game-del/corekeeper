@@ -1,0 +1,50 @@
+{
+ "name_en": "Tin Sword",
+ "name_ja": "スズの剣",
+ "kind": "sword",
+ "look": "straight",
+ "rarity": "common",
+ "damage": 6.5,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 450,
+ "enchantability": 10,
+ "use_cooldown": 20,
+ "palette": [
+  "#a9b4bf",
+  "#e6eef4",
+  "#3e3e4c",
+  "#7c8794",
+  "#cfd8e0"
+ ],
+ "desc_en": "A sharp weapon for slaying foes.",
+ "desc_ja": "敵を倒すための鋭い武器。",
+ "wiki": "CK lvl 5, 89-107 dmg, 2.50/s. Lv5, 7 Tin Bars at the Tin Anvil. 89-107 dmg, 2.5 atk/s, 300 dur. No effects.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#cfd8e0",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 5,
+   "spread": 0.6,
+   "spread_y": 0.25
+  }
+ ],
+ "hit_events": [],
+ "use_events": []
+}

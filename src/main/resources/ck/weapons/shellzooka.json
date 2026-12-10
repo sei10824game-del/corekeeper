@@ -1,0 +1,92 @@
+{
+ "name_en": "Shellzooka",
+ "name_ja": "シェルバズーカ",
+ "kind": "cannon",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 14.5,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 250,
+ "enchantability": 12,
+ "use_cooldown": 30,
+ "palette": [
+  "#4a8a8a",
+  "#a0e0d0",
+  "#3a4a5a",
+  "#d0b060",
+  "#ff5020"
+ ],
+ "desc_en": "An upgraded Scrapzooka (formerly the Bomb Scarab Mortar). Fires a bomb-scarab shell with a wide blast radius and no recoil.",
+ "desc_ja": "スクラップバズーカの強化版（旧ボムスカラベ・モーター）。爆発範囲の広いスカラベ弾を撃ち、反動がない。",
+ "wiki": "Rare gun, lvl 14, direct 41-49 + explosive 296-360 (radius 2 tiles), mining 937, 0.67 attacks/s. No firing recoil, wider blast than Scrapzooka.",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 1.15,
+   "dmg": 0.15,
+   "color": "#3a8a7a",
+   "style": "blob",
+   "size": 0.45,
+   "life": 40,
+   "gravity": 0.01,
+   "trail": "minecraft:smoke",
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "aoe",
+     "radius": 2.4,
+     "dmg": 1.0,
+     "kb": 0.7,
+     "kb_up": 0.35,
+     "particle": "minecraft:explosion",
+     "n": 7
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:explosion_emitter",
+     "n": 1,
+     "spread": 0.72
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "dust",
+     "color": "#ff7030",
+     "psize": 1.5,
+     "n": 16,
+     "spread": 1.2
+    },
+    {
+     "t": 0,
+     "do": "sound",
+     "id": "minecraft:entity.generic.explode",
+     "pitch": 1.0,
+     "vol": 1.0
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:large_smoke",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 8,
+   "spread": 0.12,
+   "pspeed": 0.02
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.firework_rocket.launch",
+   "pitch": 0.6,
+   "vol": 1.0
+  }
+ ]
+}

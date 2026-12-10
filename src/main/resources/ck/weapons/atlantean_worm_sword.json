@@ -1,0 +1,75 @@
+{
+ "name_en": "Atlantean Worm Sword",
+ "name_ja": "アトラスワームの剣",
+ "kind": "sword",
+ "look": "curved",
+ "rarity": "epic",
+ "damage": 15.0,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 787,
+ "enchantability": 14,
+ "use_cooldown": 20,
+ "palette": [
+  "#4a7aa8",
+  "#a8e0f8",
+  "#2a3048",
+  "#c0a050",
+  "#ffe060"
+ ],
+ "desc_en": "A dislodged, razor-sharp mandible of the Atlantean Worm, the maker of the deep sea. +17% damage against bosses, +4 life on melee hit.",
+ "desc_ja": "深海の造り手アトラスワームから外れた剃刀のように鋭い大顎。ボスへのダメージ+17%、近接命中時に体力+4。",
+ "wiki": "CK lvl 17, 270-330 dmg, 2.50/s. Lv17 epic. Drops from the Atlantean Worm boss (Sunken Sea, 25%). 270-330 dmg, 2.5 atk/s, 525 dur, +17-21% dmg vs bosses, +4-5 life on melee hit (heal 0.5 HP per hit). Boss bonus not expressible.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#a8e0f8",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 7,
+   "spread": 0.6,
+   "spread_y": 0.25
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "minecraft:bubble",
+   "at": "self",
+   "ahead": 1.5,
+   "dy": 1.2,
+   "n": 5,
+   "spread": 0.5
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "heal",
+   "amount": 0.5
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:bubble_pop",
+   "at": "target",
+   "dy": 1,
+   "n": 6,
+   "spread": 0.3
+  }
+ ],
+ "use_events": []
+}

@@ -1,0 +1,83 @@
+{
+ "name_en": "Cupid Bow",
+ "name_ja": "キューピッドの弓",
+ "kind": "bow",
+ "look": "straight",
+ "rarity": "uncommon",
+ "damage": 3.6,
+ "speed": 0.8,
+ "reach": 0,
+ "durability": 30,
+ "enchantability": 12,
+ "use_cooldown": 100,
+ "palette": [
+  "#ff7090",
+  "#ffe0ea",
+  "#e04870",
+  "#ffd040",
+  "#ff2050"
+ ],
+ "desc_en": "A Valentine's bow. Its heart-tipped arrows charm the creature they strike, turning it docile for 20 seconds. Very slow to draw.",
+ "desc_ja": "バレンタインの弓。ハートの矢が当たった生き物を20秒間魅了する。引くのがとても遅い。",
+ "wiki": "Valentine event bow, lvl 5, 11-13 dmg, 0.2 attacks/s (lowest in game), durability 30. 100% chance to apply Charm 20s (enemy fights for you; bosses immune). Charm approximated: heart particles + weakness/slowness/glowing.",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 1.4,
+   "color": "#ff5080",
+   "style": "arrow",
+   "size": 0.3,
+   "gravity": 0.01,
+   "life": 40,
+   "trail": "minecraft:heart",
+   "kb": 0.1,
+   "effects": [
+    {
+     "effect": "minecraft:weakness",
+     "dur": 400,
+     "amp": 3
+    },
+    {
+     "effect": "minecraft:slowness",
+     "dur": 400,
+     "amp": 1
+    },
+    {
+     "effect": "minecraft:glowing",
+     "dur": 400,
+     "amp": 0
+    }
+   ],
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:heart",
+     "n": 8,
+     "spread": 0.5
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.arrow.shoot",
+   "pitch": 1.4,
+   "vol": 1.0
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:heart",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 3,
+   "spread": 0.12,
+   "pspeed": 0.02
+  }
+ ]
+}

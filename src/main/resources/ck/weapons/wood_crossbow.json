@@ -1,0 +1,107 @@
+{
+ "name_en": "Wood Crossbow",
+ "name_ja": "木のクロスボウ",
+ "kind": "crossbow",
+ "look": "straight",
+ "rarity": "common",
+ "damage": 8.1,
+ "speed": 0.8,
+ "reach": 0,
+ "durability": 255,
+ "enchantability": 12,
+ "use_cooldown": 20,
+ "palette": [
+  "#9a7048",
+  "#d8d0c0",
+  "#6b4a2b",
+  "#4a3420",
+  "#b08850"
+ ],
+ "desc_en": "A sturdy wooden crossbow firing bolts. Left-click: Piercing Shot - charge 1s to fire a bolt that pierces through enemies.",
+ "desc_ja": "木製の頑丈なクロスボウ。ボルトを撃つ。左クリック：ピアシングショット - 1秒溜めて敵を貫通するボルトを放つ。",
+ "wiki": "Common bow, lvl 2, 43-51 dmg, 1 attack/s, durability 255. Fires Wood Bolts. Secondary: Piercing Shot (1s charge, pierces enemies, movement halved while charging).",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 2.2,
+   "color": "#9a7048",
+   "style": "arrow",
+   "size": 0.25,
+   "gravity": 0.008,
+   "life": 40
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.shoot",
+   "pitch": 1.0,
+   "vol": 1.0
+  }
+ ],
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "effect_self",
+   "effect": "minecraft:slowness",
+   "dur": 22,
+   "amp": 1
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.loading_start",
+   "pitch": 1.0,
+   "vol": 1.0
+  },
+  {
+   "from": 0,
+   "to": 19,
+   "every": 3,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#d0b080",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 0.8,
+   "dy": 1.3,
+   "n": 4,
+   "spread": 0.35,
+   "pspeed": 0
+  },
+  {
+   "t": 19,
+   "do": "particles",
+   "particle": "minecraft:flash",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 20,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 2.8,
+   "dmg": 1.3,
+   "pierce": 8,
+   "color": "#e0c090",
+   "style": "arrow",
+   "size": 0.3,
+   "gravity": 0.004,
+   "life": 40,
+   "trail": "minecraft:crit"
+  },
+  {
+   "t": 20,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.shoot",
+   "pitch": 0.8,
+   "vol": 1.0
+  }
+ ]
+}

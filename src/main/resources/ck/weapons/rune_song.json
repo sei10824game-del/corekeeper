@@ -1,0 +1,445 @@
+{
+ "name_en": "Rune Song",
+ "name_ja": "ルーンソング",
+ "kind": "sword",
+ "look": "crystal",
+ "rarity": "legendary",
+ "damage": 13.5,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 0,
+ "enchantability": 14,
+ "use_cooldown": 40,
+ "palette": [
+  "#5fd8e8",
+  "#e8ffff",
+  "#3a2a5a",
+  "#d4a017",
+  "#40ffd0"
+ ],
+ "desc_en": "A legendary sword that hums when swung through the air. Unbreakable. +10 life on melee hit, 5% chance on hit for +50% attack speed. Right-click: Song Trail - a damaging line of runes toward where you look (up to 3x damage, 25% stun).",
+ "desc_ja": "振るとハミングする伝説の剣。壊れない。近接命中時に体力+10、5%で攻撃速度+50%。右クリック：ソングトレイル - 視線方向へ壁を貫くルーンの軌跡を放ち最大3倍ダメージ、25%でスタン。",
+ "wiki": "CK lvl 13, 234-284 dmg, 2.50/s. Legendary Lv13. Crafted from Broken Handle + Chipped Blade + Clear Gemstone + 50 Iron Bars + 10 Ancient Gemstones. 234-284 dmg, 2.5 atk/s, infinite durability. +10-17 life on melee hit; 5% chance on hit: +50% melee attack speed for 2 s (Haste III 40t). Secondary 'Song Trail'/'Trailing Melody': charge 0.5-1.5 s -> trail of 2/4/6 segments 2-6 tiles toward cursor, passes through walls, up to 3x weapon damage, 25% chance to stun 2 s. Modelled as full-charge trail: 6 rune segments marching outward every 2 ticks, each 0.5x dmg (3x total along the line), stun = Slowness VI + Weakness 40t (chance 0.25).",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#5fd8e8",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 8,
+   "spread": 0.6,
+   "spread_y": 0.25
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:note",
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.6,
+   "n": 2,
+   "spread": 0.5
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:block.note_block.chime",
+   "vol": 0.4,
+   "pitch": 1.6
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "heal",
+   "amount": 1.0
+  },
+  {
+   "t": 0,
+   "do": "effect_self",
+   "effect": "minecraft:haste",
+   "dur": 40,
+   "amp": 2,
+   "chance": 0.05
+  }
+ ],
+ "use_events": [
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:block.note_block.bell",
+   "vol": 0.9,
+   "pitch": 0.8
+  },
+  {
+   "t": 0,
+   "do": "telegraph",
+   "shape": "line",
+   "length": 6,
+   "width": 1.2,
+   "color": "#5fd8e8"
+  },
+  {
+   "t": 2,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 1,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg": 0.5,
+   "rehit": true,
+   "kb": 0.15,
+   "kb_up": 0.1,
+   "particle": "dust",
+   "color": "#5fd8e8",
+   "n": 10
+  },
+  {
+   "t": 2,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 1,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg_abs": 0,
+   "kb": 0,
+   "kb_up": 0,
+   "chance": 0.25,
+   "effects": [
+    {
+     "effect": "minecraft:slowness",
+     "dur": 40,
+     "amp": 5
+    },
+    {
+     "effect": "minecraft:weakness",
+     "dur": 40,
+     "amp": 1
+    }
+   ]
+  },
+  {
+   "t": 2,
+   "do": "particles",
+   "particle": "minecraft:note",
+   "at": "self",
+   "ahead": 1,
+   "dy": 0.8,
+   "n": 3,
+   "spread": 0.4
+  },
+  {
+   "t": 2,
+   "do": "sound",
+   "id": "minecraft:block.note_block.harp",
+   "vol": 0.6,
+   "pitch": 0.8,
+   "at": "self",
+   "ahead": 1
+  },
+  {
+   "t": 4,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 2,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg": 0.5,
+   "rehit": true,
+   "kb": 0.15,
+   "kb_up": 0.1,
+   "particle": "dust",
+   "color": "#5fd8e8",
+   "n": 10
+  },
+  {
+   "t": 4,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 2,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg_abs": 0,
+   "kb": 0,
+   "kb_up": 0,
+   "chance": 0.25,
+   "effects": [
+    {
+     "effect": "minecraft:slowness",
+     "dur": 40,
+     "amp": 5
+    },
+    {
+     "effect": "minecraft:weakness",
+     "dur": 40,
+     "amp": 1
+    }
+   ]
+  },
+  {
+   "t": 4,
+   "do": "particles",
+   "particle": "minecraft:note",
+   "at": "self",
+   "ahead": 2,
+   "dy": 0.8,
+   "n": 3,
+   "spread": 0.4
+  },
+  {
+   "t": 4,
+   "do": "sound",
+   "id": "minecraft:block.note_block.harp",
+   "vol": 0.6,
+   "pitch": 0.9500000000000001,
+   "at": "self",
+   "ahead": 2
+  },
+  {
+   "t": 6,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 3,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg": 0.5,
+   "rehit": true,
+   "kb": 0.15,
+   "kb_up": 0.1,
+   "particle": "dust",
+   "color": "#5fd8e8",
+   "n": 10
+  },
+  {
+   "t": 6,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 3,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg_abs": 0,
+   "kb": 0,
+   "kb_up": 0,
+   "chance": 0.25,
+   "effects": [
+    {
+     "effect": "minecraft:slowness",
+     "dur": 40,
+     "amp": 5
+    },
+    {
+     "effect": "minecraft:weakness",
+     "dur": 40,
+     "amp": 1
+    }
+   ]
+  },
+  {
+   "t": 6,
+   "do": "particles",
+   "particle": "minecraft:note",
+   "at": "self",
+   "ahead": 3,
+   "dy": 0.8,
+   "n": 3,
+   "spread": 0.4
+  },
+  {
+   "t": 6,
+   "do": "sound",
+   "id": "minecraft:block.note_block.harp",
+   "vol": 0.6,
+   "pitch": 1.1,
+   "at": "self",
+   "ahead": 3
+  },
+  {
+   "t": 8,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 4,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg": 0.5,
+   "rehit": true,
+   "kb": 0.15,
+   "kb_up": 0.1,
+   "particle": "dust",
+   "color": "#5fd8e8",
+   "n": 10
+  },
+  {
+   "t": 8,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 4,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg_abs": 0,
+   "kb": 0,
+   "kb_up": 0,
+   "chance": 0.25,
+   "effects": [
+    {
+     "effect": "minecraft:slowness",
+     "dur": 40,
+     "amp": 5
+    },
+    {
+     "effect": "minecraft:weakness",
+     "dur": 40,
+     "amp": 1
+    }
+   ]
+  },
+  {
+   "t": 8,
+   "do": "particles",
+   "particle": "minecraft:note",
+   "at": "self",
+   "ahead": 4,
+   "dy": 0.8,
+   "n": 3,
+   "spread": 0.4
+  },
+  {
+   "t": 8,
+   "do": "sound",
+   "id": "minecraft:block.note_block.harp",
+   "vol": 0.6,
+   "pitch": 1.25,
+   "at": "self",
+   "ahead": 4
+  },
+  {
+   "t": 10,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 5,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg": 0.5,
+   "rehit": true,
+   "kb": 0.15,
+   "kb_up": 0.1,
+   "particle": "dust",
+   "color": "#5fd8e8",
+   "n": 10
+  },
+  {
+   "t": 10,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 5,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg_abs": 0,
+   "kb": 0,
+   "kb_up": 0,
+   "chance": 0.25,
+   "effects": [
+    {
+     "effect": "minecraft:slowness",
+     "dur": 40,
+     "amp": 5
+    },
+    {
+     "effect": "minecraft:weakness",
+     "dur": 40,
+     "amp": 1
+    }
+   ]
+  },
+  {
+   "t": 10,
+   "do": "particles",
+   "particle": "minecraft:note",
+   "at": "self",
+   "ahead": 5,
+   "dy": 0.8,
+   "n": 3,
+   "spread": 0.4
+  },
+  {
+   "t": 10,
+   "do": "sound",
+   "id": "minecraft:block.note_block.harp",
+   "vol": 0.6,
+   "pitch": 1.4,
+   "at": "self",
+   "ahead": 5
+  },
+  {
+   "t": 12,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 6,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg": 0.5,
+   "rehit": true,
+   "kb": 0.15,
+   "kb_up": 0.1,
+   "particle": "dust",
+   "color": "#5fd8e8",
+   "n": 10
+  },
+  {
+   "t": 12,
+   "do": "aoe",
+   "at": "self",
+   "ahead": 6,
+   "radius": 1.1,
+   "height": 2.5,
+   "dmg_abs": 0,
+   "kb": 0,
+   "kb_up": 0,
+   "chance": 0.25,
+   "effects": [
+    {
+     "effect": "minecraft:slowness",
+     "dur": 40,
+     "amp": 5
+    },
+    {
+     "effect": "minecraft:weakness",
+     "dur": 40,
+     "amp": 1
+    }
+   ]
+  },
+  {
+   "t": 12,
+   "do": "particles",
+   "particle": "minecraft:note",
+   "at": "self",
+   "ahead": 6,
+   "dy": 0.8,
+   "n": 3,
+   "spread": 0.4
+  },
+  {
+   "t": 12,
+   "do": "sound",
+   "id": "minecraft:block.note_block.harp",
+   "vol": 0.6,
+   "pitch": 1.55,
+   "at": "self",
+   "ahead": 6
+  }
+ ]
+}

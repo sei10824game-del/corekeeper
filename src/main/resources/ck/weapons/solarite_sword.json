@@ -1,0 +1,77 @@
+{
+ "name_en": "Solarite Sword",
+ "name_ja": "ソラライトの剣",
+ "kind": "sword",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 14.0,
+ "speed": 1.67,
+ "reach": 0,
+ "durability": 525,
+ "enchantability": 14,
+ "use_cooldown": 20,
+ "palette": [
+  "#ffb020",
+  "#fff27a",
+  "#5a2a10",
+  "#e07010",
+  "#ffe060"
+ ],
+ "desc_en": "A superior weapon for obliterating foes. +7% crit chance, +4.5% melee attack speed.",
+ "desc_ja": "敵を殲滅するための至高の武器。会心率+7%、近接攻撃速度+4.5%。",
+ "wiki": "CK lvl 16, 252-308 dmg, 2.61/s. Lv16 rare, 24 Solarite Bars at the Solarite Anvil (Sunken Sea / Azeos' Wilderness era ore). 252-308 dmg, 2.5 atk/s, 350 dur, +7-8% crit chance, +4.5-5.3% attack speed (baked into speed).",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ffd040",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 8,
+   "spread": 0.6,
+   "spread_y": 0.25
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "minecraft:flame",
+   "at": "self",
+   "ahead": 1.5,
+   "dy": 1.2,
+   "n": 3,
+   "spread": 0.4
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "chance": 0.07,
+   "at": "target",
+   "radius": 0.6,
+   "height": 2,
+   "dmg": 1.5,
+   "kb": 0,
+   "kb_up": 0,
+   "max_targets": 1,
+   "particle": "minecraft:crit",
+   "n": 10,
+   "sound": "minecraft:entity.player.attack.crit"
+  }
+ ],
+ "use_events": [],
+ "fire_resistant": true
+}

@@ -1,0 +1,65 @@
+{
+ "name_en": "Scarlet Dagger",
+ "name_ja": "真紅石のダガー",
+ "kind": "dagger",
+ "look": "serrated",
+ "rarity": "uncommon",
+ "damage": 8.0,
+ "speed": 2.4,
+ "reach": 0,
+ "durability": 525,
+ "enchantability": 10,
+ "use_cooldown": 20,
+ "palette": [
+  "#d0303a",
+  "#ff8080",
+  "#3a2224",
+  "#8a1a22",
+  "#ff4050"
+ ],
+ "desc_en": "This wavy, crimson dagger pierces through most materials. +24% critical hit damage.",
+ "desc_ja": "ほとんどの物質を貫く波打つ真紅のダガー。会心ダメージ+24%。",
+ "wiki": "CK lvl 9, 121-147 dmg, 3.33/s. Lv9 uncommon dagger, 4 Iron Bars + 10 Scarlet Bars at the Scarlet Anvil. 121-147 dmg, 3.33 atk/s, 350 dur, +24-44% crit damage (base crit modelled 10% x1.74).",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.15
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ff4050",
+   "psize": 0.9,
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.2
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "chance": 0.1,
+   "at": "target",
+   "radius": 0.6,
+   "height": 2,
+   "dmg": 1.74,
+   "kb": 0,
+   "kb_up": 0,
+   "max_targets": 1,
+   "particle": "minecraft:crit",
+   "n": 10,
+   "sound": "minecraft:entity.player.attack.crit"
+  }
+ ],
+ "use_events": []
+}

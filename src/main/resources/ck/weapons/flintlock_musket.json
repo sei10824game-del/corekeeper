@@ -1,0 +1,80 @@
+{
+ "name_en": "Flintlock Musket",
+ "name_ja": "フリントロック・マスケット",
+ "kind": "gun",
+ "look": "straight",
+ "rarity": "uncommon",
+ "damage": 13.3,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 150,
+ "enchantability": 12,
+ "use_cooldown": 40,
+ "palette": [
+  "#5a5e66",
+  "#a0a4ac",
+  "#7a4a22",
+  "#3a3a40",
+  "#ffcc40"
+ ],
+ "desc_en": "An old black-powder musket. Hits hard but reloads slowly, and its kick pushes you backward.",
+ "desc_ja": "古い黒色火薬のマスケット銃。威力は高いが装填が遅く、反動で後ろに押される。",
+ "wiki": "Uncommon gun, lvl 5, 207-253 dmg, 0.5 attacks/s (2s cooldown), durability 150. Shots push the user slightly backward.",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 3.2,
+   "color": "#f0d080",
+   "style": "orb",
+   "size": 0.15,
+   "life": 25,
+   "kb": 0.6
+  },
+  {
+   "t": 0,
+   "do": "move",
+   "dir": "away",
+   "speed": 0.5,
+   "vy": 0.12
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:large_smoke",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 6,
+   "spread": 0.12,
+   "pspeed": 0.02
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:flame",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 3,
+   "spread": 0.12,
+   "pspeed": 0.02
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.generic.explode",
+   "pitch": 1.8,
+   "vol": 0.6
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.firework_rocket.blast",
+   "pitch": 0.6,
+   "vol": 1.0
+  }
+ ]
+}

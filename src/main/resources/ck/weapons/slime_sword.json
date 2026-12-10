@@ -1,0 +1,77 @@
+{
+ "name_en": "Slime Sword",
+ "name_ja": "スライムの剣",
+ "kind": "sword",
+ "look": "broad",
+ "rarity": "rare",
+ "damage": 6.5,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 525,
+ "enchantability": 14,
+ "use_cooldown": 20,
+ "palette": [
+  "#f08a2a",
+  "#ffc878",
+  "#5a3a22",
+  "#c9794a",
+  "#ff9a3a"
+ ],
+ "desc_en": "A strange weapon, good for damaging enemies and slowing them down. Hits slow the target by 41% for 4 sec.",
+ "desc_ja": "敵にダメージを与えつつ動きを鈍らせる奇妙な武器。命中時、4秒間移動速度-41%。",
+ "wiki": "CK lvl 6, 90-108 dmg, 2.50/s. Lv6 rare. Crafted from 10 Copper Bars + 15 Slime at the Glurch statue (Glurch the Abominous Mass boss). 90-108 dmg, 2.5 atk/s, 350 dur. On hit: target movement speed -41.1% (to 92.4% at max lvl) for 4 s -> Slowness II 80 ticks + orange slime splat.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ff9a3a",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 6,
+   "spread": 0.6,
+   "spread_y": 0.25
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "minecraft:item_slime",
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.1,
+   "n": 3,
+   "spread": 0.5
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "at": "target",
+   "radius": 0.5,
+   "height": 2,
+   "dmg_abs": 0,
+   "kb": 0,
+   "kb_up": 0,
+   "effect": "minecraft:slowness",
+   "dur": 80,
+   "amp": 1,
+   "particle": "dust",
+   "n": 12,
+   "color": "#ff9a3a"
+  }
+ ],
+ "use_events": []
+}

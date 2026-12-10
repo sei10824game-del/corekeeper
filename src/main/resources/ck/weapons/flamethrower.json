@@ -1,0 +1,127 @@
+{
+ "name_en": "Flamethrower",
+ "name_ja": "火炎放射器",
+ "kind": "blaster",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 9.4,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 875,
+ "enchantability": 12,
+ "use_cooldown": 22,
+ "fire_resistant": true,
+ "palette": [
+  "#b03020",
+  "#ff9040",
+  "#3a3a3a",
+  "#6a6a6a",
+  "#ffd020"
+ ],
+ "desc_en": "Sprays a roaring stream of flame that grows to 4 blocks, passes through enemies, sets them on fire and leaves burning ground where it ends.",
+ "desc_ja": "最大4ブロックまで伸びる轟炎を放射する。炎は敵を貫通して燃やし、先端の地面に火を残す。",
+ "wiki": "Rare gun, lvl 18, 63-75 dmg, 5 attacks/s, durability 875, +58-64 burn damage, 100% chance to create fire on ground. Hold to extend flame 1->4 tiles over 0.5s; passes through enemies, stops at walls; fire patch at endpoint once fully extended. Approximated as a 1s burst of short piercing flame jets (reach grows) + ground fire zone.",
+ "use_events": [
+  {
+   "from": 0,
+   "to": 19,
+   "every": 2,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.35,
+   "speed": 0.6,
+   "dmg": 0.5,
+   "rehit": true,
+   "color": "#ff8020",
+   "style": "none",
+   "size": 0.5,
+   "life": 4,
+   "pierce": 20,
+   "fire": 4,
+   "kb": 0.05,
+   "kb_up": 0,
+   "trail": "minecraft:flame",
+   "on_tick": [
+    {
+     "from": 1,
+     "to": 8,
+     "every": 1,
+     "do": "particles",
+     "particle": "minecraft:flame",
+     "n": 4,
+     "spread": 0.2,
+     "pspeed": 0.03
+    }
+   ]
+  },
+  {
+   "from": 10,
+   "to": 19,
+   "every": 3,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.35,
+   "speed": 0.6,
+   "dmg": 0.5,
+   "rehit": true,
+   "color": "#ff8020",
+   "style": "none",
+   "size": 0.5,
+   "life": 7,
+   "pierce": 20,
+   "fire": 4,
+   "kb": 0.05,
+   "kb_up": 0,
+   "on_tick": [
+    {
+     "from": 1,
+     "to": 8,
+     "every": 1,
+     "do": "particles",
+     "particle": "minecraft:flame",
+     "n": 4,
+     "spread": 0.25,
+     "pspeed": 0.03
+    }
+   ],
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "zone",
+     "radius": 1.0,
+     "dur": 40,
+     "every": 10,
+     "color": "#ff6010",
+     "visual": "fill",
+     "events": [
+      {
+       "do": "aoe",
+       "dmg": 0.3,
+       "fire": 3,
+       "kb": 0,
+       "kb_up": 0,
+       "particle": "minecraft:flame",
+       "n": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "from": 0,
+   "to": 19,
+   "every": 4,
+   "do": "sound",
+   "id": "minecraft:block.fire.ambient",
+   "pitch": 1.3,
+   "vol": 1.0
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.firecharge.use",
+   "pitch": 0.8,
+   "vol": 1.0
+  }
+ ]
+}

@@ -1,0 +1,122 @@
+{
+ "name_en": "Ricochet Shuriken",
+ "name_ja": "リコシェ手裏剣",
+ "kind": "chakram",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 10.4,
+ "speed": 0.8,
+ "reach": 0,
+ "durability": 375,
+ "enchantability": 12,
+ "use_cooldown": 8,
+ "palette": [
+  "#7a8090",
+  "#e0e8f0",
+  "#3a3a4a",
+  "#2a2a3a",
+  "#ff4040"
+ ],
+ "desc_en": "A whirling shuriken that flies out and keeps reversing direction, slicing back and forth through enemies. Left-click: Piercing Shot - charge 1s for a shuriken that pierces enemies.",
+ "desc_ja": "回転しながら飛び、何度も進行方向を反転して敵を往復で切り裂く手裏剣。左クリック：ピアシングショット - 1秒溜めて敵を貫く手裏剣を放つ。",
+ "wiki": "Rare range weapon, lvl 16, 85-103 dmg, 2.5 attacks/s, durability 375, +4.5-5.3% range attack speed, +22-26% crit dmg. Projectile 13 tiles/s, reverses direction about every 0.5s, expires after 6s. Secondary: Piercing Shot (1s). Back-and-forth approximated: on expiry a return shuriken flies back (and wall bounces).",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 1.0,
+   "color": "#c0c8d8",
+   "style": "shard",
+   "size": 0.3,
+   "life": 10,
+   "bounce": 3,
+   "trail": "minecraft:crit",
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "projectile",
+     "aim": "facing",
+     "py": 0,
+     "speed": -1.0,
+     "color": "#c0c8d8",
+     "style": "shard",
+     "size": 0.3,
+     "life": 10,
+     "bounce": 2
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.player.attack_sweep",
+   "pitch": 1.8,
+   "vol": 0.6
+  }
+ ],
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "effect_self",
+   "effect": "minecraft:slowness",
+   "dur": 22,
+   "amp": 1
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.loading_start",
+   "pitch": 1.0,
+   "vol": 1.0
+  },
+  {
+   "from": 0,
+   "to": 19,
+   "every": 3,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ff6060",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 0.8,
+   "dy": 1.3,
+   "n": 4,
+   "spread": 0.35,
+   "pspeed": 0
+  },
+  {
+   "t": 19,
+   "do": "particles",
+   "particle": "minecraft:flash",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 20,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 1.3,
+   "dmg": 1.2,
+   "pierce": 8,
+   "bounce": 4,
+   "color": "#ffd0d0",
+   "style": "shard",
+   "size": 0.35,
+   "life": 40,
+   "trail": "minecraft:crit"
+  },
+  {
+   "t": 20,
+   "do": "sound",
+   "id": "minecraft:entity.player.attack_sweep",
+   "pitch": 1.4,
+   "vol": 1.0
+  }
+ ]
+}

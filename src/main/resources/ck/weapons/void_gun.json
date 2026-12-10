@@ -1,0 +1,92 @@
+{
+ "name_en": "Void Gun",
+ "name_ja": "ヴォイドガン",
+ "kind": "blaster",
+ "look": "straight",
+ "rarity": "epic",
+ "damage": 14.0,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 225,
+ "enchantability": 12,
+ "use_cooldown": 20,
+ "palette": [
+  "#3a1a5a",
+  "#a060ff",
+  "#1a0a2a",
+  "#5a2a8a",
+  "#e040ff"
+ ],
+ "desc_en": "Fires slow orbs of void that distort the world, pass through enemies and drag every foe within 3 blocks toward them.",
+ "desc_ja": "世界を歪めるヴォイドの球を撃つ。球は敵を貫通し、周囲3ブロック以内の敵を引き寄せる。",
+ "wiki": "Epic gun (post-game), lvl 17, 255-311 dmg, 1 attack/s, durability 225. Void Orbs pass through enemies, pull enemies within 3 tiles (knockback-immune excluded), leave tiles intact.",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 0.55,
+   "color": "#8030d0",
+   "style": "orb",
+   "size": 0.6,
+   "life": 60,
+   "pierce": 99,
+   "trail": "minecraft:reverse_portal",
+   "kb": 0,
+   "on_tick": [
+    {
+     "from": 1,
+     "to": 60,
+     "every": 2,
+     "do": "pull",
+     "radius": 3.0,
+     "strength": 0.12
+    },
+    {
+     "from": 1,
+     "to": 60,
+     "every": 2,
+     "do": "particles",
+     "particle": "minecraft:portal",
+     "n": 6,
+     "spread": 0.6
+    }
+   ],
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:reverse_portal",
+     "n": 20,
+     "spread": 0.5
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:portal",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 10,
+   "spread": 0.12,
+   "pspeed": 0.02
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.enderman.teleport",
+   "pitch": 0.5,
+   "vol": 1.0
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:block.beacon.deactivate",
+   "pitch": 1.4,
+   "vol": 1.0
+  }
+ ]
+}

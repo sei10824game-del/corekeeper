@@ -1,0 +1,75 @@
+{
+ "name_en": "Galaxite Dagger",
+ "name_ja": "ガラクサイトのダガー",
+ "kind": "dagger",
+ "look": "crystal",
+ "rarity": "rare",
+ "damage": 11.5,
+ "speed": 2.4,
+ "reach": 0,
+ "durability": 525,
+ "enchantability": 14,
+ "use_cooldown": 20,
+ "palette": [
+  "#38c8a0",
+  "#c0fff0",
+  "#1a2a3a",
+  "#207a80",
+  "#ffffff"
+ ],
+ "desc_en": "A quick-stabbing weapon made for close combat. The blade is so fine it can split a hair lengthways. +14% critical hit chance.",
+ "desc_ja": "接近戦用の素早く突ける武器。刃は髪を縦に裂けるほど細い。会心率+14%。",
+ "wiki": "CK lvl 14, 189-231 dmg, 3.33/s. Lv14 rare dagger, 20 Galaxite Bars at the Galaxite Anvil. 189-231 dmg, 3.33 atk/s, 350 dur, +14-18% crit chance.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.15
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#60f0c8",
+   "psize": 0.9,
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.2
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:end_rod",
+   "at": "self",
+   "ahead": 1.2,
+   "dy": 1.3,
+   "n": 1,
+   "spread": 0.2
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "chance": 0.14,
+   "at": "target",
+   "radius": 0.6,
+   "height": 2,
+   "dmg": 1.5,
+   "kb": 0,
+   "kb_up": 0,
+   "max_targets": 1,
+   "particle": "minecraft:crit",
+   "n": 10,
+   "sound": "minecraft:entity.player.attack.crit"
+  }
+ ],
+ "use_events": []
+}

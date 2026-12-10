@@ -1,0 +1,92 @@
+{
+ "name_en": "Scrap Minigun",
+ "name_ja": "スクラップミニガン",
+ "kind": "gun",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 8.4,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 300,
+ "enchantability": 12,
+ "use_cooldown": 70,
+ "palette": [
+  "#7a7068",
+  "#c0b8a8",
+  "#4a3a2a",
+  "#3a3a3a",
+  "#ffb030"
+ ],
+ "desc_en": "A spinning scrap-metal minigun. Spins up for 1 second, then unleashes a rapid stream of bullets.",
+ "desc_ja": "回転するスクラップ製ミニガン。1秒間の回転準備の後、弾丸の嵐を浴びせる。",
+ "wiki": "Rare gun, lvl 18, 47-57 dmg, 8 attacks/s, durability 300, +phys range dmg, +8% crit. Hold for 1s warm-up, then fires a rapid stream; releasing resets warm-up. Approximated: 1s spin-up then a 2.5s burst (8 rounds/s).",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "effect_self",
+   "effect": "minecraft:slowness",
+   "dur": 70,
+   "amp": 1
+  },
+  {
+   "from": 0,
+   "to": 19,
+   "every": 4,
+   "do": "sound",
+   "id": "minecraft:block.piston.contract",
+   "pitch": 1.8,
+   "vol": 0.6
+  },
+  {
+   "from": 0,
+   "to": 19,
+   "every": 3,
+   "do": "particles",
+   "particle": "minecraft:smoke",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.3,
+   "n": 2,
+   "spread": 0.1
+  },
+  {
+   "from": 20,
+   "to": 69,
+   "every": 2,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.4,
+   "speed": 2.6,
+   "color": "#ffd070",
+   "style": "bolt",
+   "size": 0.1,
+   "life": 20,
+   "inaccuracy": 0.12,
+   "spread": 0.001,
+   "kb": 0.05,
+   "kb_up": 0,
+   "rehit": true
+  },
+  {
+   "from": 20,
+   "to": 69,
+   "every": 2,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "at": "self",
+   "ahead": 1.1,
+   "dy": 1.4,
+   "n": 2,
+   "spread": 0.05
+  },
+  {
+   "from": 20,
+   "to": 69,
+   "every": 2,
+   "do": "sound",
+   "id": "minecraft:entity.firework_rocket.blast",
+   "pitch": 1.8,
+   "vol": 0.4
+  }
+ ]
+}

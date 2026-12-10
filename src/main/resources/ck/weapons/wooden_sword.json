@@ -1,0 +1,50 @@
+{
+ "name_en": "Wooden Sword",
+ "name_ja": "木の剣",
+ "kind": "sword",
+ "look": "straight",
+ "rarity": "common",
+ "damage": 4.0,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 132,
+ "enchantability": 10,
+ "use_cooldown": 20,
+ "palette": [
+  "#b08850",
+  "#dcb87e",
+  "#5e3f22",
+  "#8a6236",
+  "#b08850"
+ ],
+ "desc_en": "A crude weapon to fend off foes.",
+ "desc_ja": "敵を追い払うための粗末な武器。",
+ "wiki": "CK lvl 1, 30-36 dmg, 2.50/s. Lv1 starter sword, crafted from 5 Wood at the Basic Workbench. 30-36 dmg, 2.5 atk/s, 88 durability. No effects.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#b08850",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 4,
+   "spread": 0.6,
+   "spread_y": 0.25
+  }
+ ],
+ "hit_events": [],
+ "use_events": []
+}

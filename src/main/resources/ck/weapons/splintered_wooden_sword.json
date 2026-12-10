@@ -1,0 +1,66 @@
+{
+ "name_en": "Splintered Wooden Sword",
+ "name_ja": "割れた木の剣",
+ "kind": "sword",
+ "look": "serrated",
+ "rarity": "uncommon",
+ "damage": 4.5,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 132,
+ "enchantability": 10,
+ "use_cooldown": 20,
+ "palette": [
+  "#a07a48",
+  "#d6ae74",
+  "#4e3420",
+  "#6e4c2c",
+  "#ffd27a"
+ ],
+ "desc_en": "A battle-worn wooden sword; every crack dares the next blow to land. 4% critical hit chance.",
+ "desc_ja": "幾多の戦いを経た木の剣。会心率+4%。",
+ "wiki": "CK lvl 2, 46-56 dmg, 2.50/s. Lv2 uncommon. Found on a stone pedestal in the Splintered Sword Ruins / seed bonus 'daresiel'. 46-56 dmg, 2.5 atk/s, 88 dur, +4-19% crit chance (crit modelled as 4% x1.5 dmg proc).",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#d6ae74",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 4,
+   "spread": 0.6,
+   "spread_y": 0.25
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "chance": 0.04,
+   "at": "target",
+   "radius": 0.6,
+   "height": 2,
+   "dmg": 1.5,
+   "kb": 0,
+   "kb_up": 0,
+   "max_targets": 1,
+   "particle": "minecraft:crit",
+   "n": 10,
+   "sound": "minecraft:entity.player.attack.crit"
+  }
+ ],
+ "use_events": []
+}

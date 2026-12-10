@@ -1,0 +1,50 @@
+{
+ "name_en": "Iron Sword",
+ "name_ja": "鉄の剣",
+ "kind": "sword",
+ "look": "straight",
+ "rarity": "uncommon",
+ "damage": 8.0,
+ "speed": 1.68,
+ "reach": 0,
+ "durability": 525,
+ "enchantability": 10,
+ "use_cooldown": 20,
+ "palette": [
+  "#b8bcc4",
+  "#f2f4f8",
+  "#3a2a1a",
+  "#d4a017",
+  "#e0b030"
+ ],
+ "desc_en": "A strong weapon for slaying foes. +4.7% melee attack speed.",
+ "desc_ja": "敵を倒すための強い武器。近接攻撃速度+4.7%。",
+ "wiki": "CK lvl 7, 119-145 dmg, 2.62/s. Lv7 uncommon, 8 Iron Bars + 1 Gold Bar at the Iron Anvil. 119-145 dmg, 2.5 atk/s, 350 dur, +4.7-9.9% melee attack speed (baked into speed).",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#e6e9ee",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 6,
+   "spread": 0.6,
+   "spread_y": 0.25
+  }
+ ],
+ "hit_events": [],
+ "use_events": []
+}

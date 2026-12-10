@@ -1,0 +1,56 @@
+{
+ "name_en": "Quill Rifle",
+ "name_ja": "クイルライフル",
+ "kind": "gun",
+ "look": "straight",
+ "rarity": "uncommon",
+ "damage": 7.2,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 720,
+ "enchantability": 12,
+ "use_cooldown": 5,
+ "palette": [
+  "#7a8a5a",
+  "#d0d8b0",
+  "#4a3a2a",
+  "#3a4a2a",
+  "#e0e0c0"
+ ],
+ "desc_en": "A scrap-built rifle that rapidly spits sharp quills over a short distance - four shots per second.",
+ "desc_ja": "スクラップ製のライフル。鋭いトゲを短距離に毎秒4発の速さで連射する。",
+ "wiki": "Uncommon gun, lvl 7, 33-39 dmg, 4 attacks/s, durability 720, +phys range dmg. Quills travel 13 tiles/s, lifetime 0.4s (short range), no pierce. Found on a pedestal in the Abiotic Factor Facility (Forgotten Ruins).",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 1.3,
+   "color": "#e8e0c0",
+   "style": "shard",
+   "size": 0.15,
+   "life": 7,
+   "inaccuracy": 0.05,
+   "kb": 0.1
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.arrow.shoot",
+   "pitch": 1.8,
+   "vol": 0.6
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 2,
+   "spread": 0.12,
+   "pspeed": 0.02
+  }
+ ]
+}

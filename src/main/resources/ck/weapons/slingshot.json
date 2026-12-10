@@ -1,0 +1,45 @@
+{
+ "name_en": "Slingshot",
+ "name_ja": "スリングショット",
+ "kind": "bow",
+ "look": "straight",
+ "rarity": "uncommon",
+ "damage": 8.8,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 300,
+ "enchantability": 12,
+ "use_cooldown": 10,
+ "palette": [
+  "#9a9a90",
+  "#d0b090",
+  "#7a4a22",
+  "#5a3a1a",
+  "#c0c0c0"
+ ],
+ "desc_en": "A simple wooden slingshot that flings pebbles quickly.",
+ "desc_ja": "小石を素早く飛ばすシンプルな木のパチンコ。",
+ "wiki": "Uncommon range weapon, lvl 5, 53-63 dmg, 2 attacks/s, durability 300. Fires slingshot pebbles.",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 1.6,
+   "color": "#9a9a90",
+   "style": "orb",
+   "size": 0.18,
+   "gravity": 0.02,
+   "life": 30,
+   "kb": 0.3
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.snowball.throw",
+   "pitch": 0.8,
+   "vol": 1.0
+  }
+ ]
+}

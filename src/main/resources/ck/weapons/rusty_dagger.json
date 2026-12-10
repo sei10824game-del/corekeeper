@@ -1,0 +1,65 @@
+{
+ "name_en": "Rusty Dagger",
+ "name_ja": "さびた短剣",
+ "kind": "dagger",
+ "look": "straight",
+ "rarity": "uncommon",
+ "damage": 5.0,
+ "speed": 2.4,
+ "reach": 0,
+ "durability": 349,
+ "enchantability": 10,
+ "use_cooldown": 20,
+ "palette": [
+  "#9a6a40",
+  "#78b090",
+  "#4a3020",
+  "#7a4a2a",
+  "#5a8a6a"
+ ],
+ "desc_en": "A blade so corroded it only vaguely resembles copper. It's deceptively sharp. +5% critical hit chance.",
+ "desc_ja": "腐食がひどく、かろうじて銅とわかる刃。見かけによらず鋭い。会心率+5%。",
+ "wiki": "CK lvl 3, 49-59 dmg, 3.33/s. Lv3 uncommon dagger. Glurch the Abominous Mass drop (12%), Locked Copper Chests, digging spots, crates. 49-59 dmg, 3.33 atk/s, 233 dur, +5-16% crit chance.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.15
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#78b090",
+   "psize": 0.9,
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.3,
+   "n": 3,
+   "spread": 0.2
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "chance": 0.05,
+   "at": "target",
+   "radius": 0.6,
+   "height": 2,
+   "dmg": 1.5,
+   "kb": 0,
+   "kb_up": 0,
+   "max_targets": 1,
+   "particle": "minecraft:crit",
+   "n": 10,
+   "sound": "minecraft:entity.player.attack.crit"
+  }
+ ],
+ "use_events": []
+}

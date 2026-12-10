@@ -1,0 +1,70 @@
+{
+ "name_en": "Bubble Gun",
+ "name_ja": "バブルガン",
+ "kind": "blaster",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 10.7,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 375,
+ "enchantability": 12,
+ "use_cooldown": 8,
+ "palette": [
+  "#60b0e0",
+  "#d0f0ff",
+  "#e080b0",
+  "#3a6a9a",
+  "#ffffff"
+ ],
+ "desc_en": "Rapidly spews drifting bubbles over a short distance. Bubbles surge forward then slow down, and can make enemies slip and slide.",
+ "desc_ja": "ふわふわ漂う泡を短距離に素早く吐き出す。泡は一気に進んでから減速し、敵をつるつる滑らせる。",
+ "wiki": "Rare gun, lvl 12, 93-113 dmg, 2.5 attacks/s, durability 375. Bubbles accelerate then slow, expire after 10s, destroyed on enemy hit, no pierce. 35-52% chance to apply slippery movement (approximated: slowness + extra knockback slide).",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "count": 2,
+   "spread": 6,
+   "inaccuracy": 0.12,
+   "speed": 0.9,
+   "drag": 0.07,
+   "life": 200,
+   "gravity": -0.001,
+   "color": "#a0e0ff",
+   "style": "orb",
+   "size": 0.35,
+   "trail": "minecraft:bubble_pop",
+   "kb": 0.9,
+   "kb_up": 0.05,
+   "effect": "minecraft:slowness",
+   "dur": 60,
+   "amp": 1,
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:bubble_pop",
+     "n": 10,
+     "spread": 0.3
+    },
+    {
+     "t": 0,
+     "do": "sound",
+     "id": "minecraft:block.bubble_column.bubble_pop",
+     "pitch": 1.2,
+     "vol": 1.0
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:block.bubble_column.upwards_inside",
+   "pitch": 1.5,
+   "vol": 0.7
+  }
+ ]
+}

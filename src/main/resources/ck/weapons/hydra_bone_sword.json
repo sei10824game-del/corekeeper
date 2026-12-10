@@ -1,0 +1,76 @@
+{
+ "name_en": "Hydra Bone Sword",
+ "name_ja": "ヒドラの骨の剣",
+ "kind": "sword",
+ "look": "serrated",
+ "rarity": "rare",
+ "damage": 14.0,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 750,
+ "enchantability": 14,
+ "use_cooldown": 20,
+ "palette": [
+  "#e8dcc0",
+  "#fffaf0",
+  "#6a3a2a",
+  "#c04020",
+  "#ff7030"
+ ],
+ "desc_en": "A jagged sword made from a hydra's spine. Its uneven shape tears dangerous wounds. +15% damage against bosses, +44% damage against stunned targets.",
+ "desc_ja": "ヒドラの背骨から作られたギザギザの剣。いびつな形が深い傷を負わせる。ボスへのダメージ+15%、スタン中の敵へのダメージ+44%。",
+ "wiki": "CK lvl 16, 249-303 dmg, 2.50/s. Lv16 rare. Drops from Pyrdra the Fire Titan (33%). 249-303 dmg, 2.5 atk/s, 500 dur, +15-18% dmg vs bosses, +44-53% dmg vs stunned targets. Conditional bonuses not expressible; approximated by a 15% tearing-wound proc (x1.44) with bone/flame particles.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#fffaf0",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 6,
+   "spread": 0.6,
+   "spread_y": 0.25
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "minecraft:small_flame",
+   "at": "self",
+   "ahead": 1.5,
+   "dy": 1.2,
+   "n": 3,
+   "spread": 0.5
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "chance": 0.15,
+   "at": "target",
+   "radius": 0.6,
+   "height": 2,
+   "dmg": 1.44,
+   "kb": 0,
+   "kb_up": 0,
+   "max_targets": 1,
+   "particle": "minecraft:damage_indicator",
+   "n": 6
+  }
+ ],
+ "use_events": [],
+ "fire_resistant": true
+}

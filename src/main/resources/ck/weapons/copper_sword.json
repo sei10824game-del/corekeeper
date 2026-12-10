@@ -1,3 +1,50 @@
-{"name_en":"Copper Sword","name_ja":"銅の剣","kind":"sword","damage":5,"speed":1.8,"durability":300,"palette":["#c9794a","#f0b080","#5a3a22","#8a5a2e","#44aaff"],
- "desc_en":"A basic sword with a quick slash.","desc_ja":"素早く斬れる基本の剣。",
- "swing_events":[{"t":0,"do":"particles","particle":"minecraft:sweep_attack","at":"self","ahead":2,"dy":1.2,"n":1,"spread":0}]}
+{
+ "name_en": "Copper Sword",
+ "name_ja": "銅の剣",
+ "kind": "sword",
+ "look": "straight",
+ "rarity": "common",
+ "damage": 4.5,
+ "speed": 1.6,
+ "reach": 0,
+ "durability": 375,
+ "enchantability": 10,
+ "use_cooldown": 20,
+ "palette": [
+  "#c9794a",
+  "#f4b48a",
+  "#5a3a22",
+  "#8a5a2e",
+  "#e09060"
+ ],
+ "desc_en": "A good weapon for slaying foes.",
+ "desc_ja": "敵を倒すのに良い武器。",
+ "wiki": "CK lvl 2, 45-55 dmg, 2.50/s. Lv2, 5 Copper Bars at the Copper Anvil (also in chests). 45-55 dmg, 2.5 atk/s, 250 durability. No effects.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#e09060",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 5,
+   "spread": 0.6,
+   "spread_y": 0.25
+  }
+ ],
+ "hit_events": [],
+ "use_events": []
+}

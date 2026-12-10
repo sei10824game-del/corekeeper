@@ -1,0 +1,164 @@
+{
+ "name_en": "Sniper Rifle",
+ "name_ja": "スナイパーライフル",
+ "kind": "gun",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 15.7,
+ "speed": 0.35,
+ "reach": 0,
+ "durability": 150,
+ "enchantability": 12,
+ "use_cooldown": 40,
+ "palette": [
+  "#3a3e46",
+  "#8a909a",
+  "#5a4030",
+  "#20242a",
+  "#ff3030"
+ ],
+ "desc_en": "A long-range precision rifle with a high-velocity bullet. Left-click: charge 2.4s standing still for a shot dealing 2.88x damage at double speed that pierces enemies.",
+ "desc_ja": "高速弾を撃つ長距離精密ライフル。左クリック：動かずに2.4秒溜めると、2.88倍のダメージで倍速の貫通弾を放つ。",
+ "wiki": "Rare gun (1.3.0.1), lvl 15, 427-521 dmg, 0.5 attacks/s, durability 150. Normal shot 25 tiles/s; secondary: 2.4s charge (cannot walk), 288% damage, 50 tiles/s, pierces enemies at full charge.",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 3.5,
+   "color": "#ffe080",
+   "style": "bolt",
+   "size": 0.12,
+   "life": 30,
+   "trail": "minecraft:crit"
+  },
+  {
+   "t": 0,
+   "do": "move",
+   "dir": "away",
+   "speed": 0.15,
+   "vy": 0.02
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:smoke",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 4,
+   "spread": 0.12,
+   "pspeed": 0.02
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.firework_rocket.blast",
+   "pitch": 0.5,
+   "vol": 1.0
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.generic.explode",
+   "pitch": 2.0,
+   "vol": 0.4
+  }
+ ],
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "effect_self",
+   "effect": "minecraft:slowness",
+   "dur": 50,
+   "amp": 7
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:block.respawn_anchor.charge",
+   "pitch": 1.6,
+   "vol": 1.0
+  },
+  {
+   "from": 0,
+   "to": 47,
+   "every": 3,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ff3030",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 0.8,
+   "dy": 1.3,
+   "n": 4,
+   "spread": 0.35,
+   "pspeed": 0
+  },
+  {
+   "t": 47,
+   "do": "particles",
+   "particle": "minecraft:flash",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "from": 0,
+   "to": 47,
+   "every": 4,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ff2020",
+   "psize": 0.6,
+   "at": "self",
+   "ahead": 3.0,
+   "dy": 1.5,
+   "n": 1,
+   "spread": 0.05,
+   "pspeed": 0
+  },
+  {
+   "t": 48,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 6.0,
+   "dmg": 2.88,
+   "pierce": 12,
+   "color": "#fff0a0",
+   "style": "bolt",
+   "size": 0.15,
+   "life": 20,
+   "trail": "minecraft:electric_spark"
+  },
+  {
+   "t": 48,
+   "do": "move",
+   "dir": "away",
+   "speed": 0.3,
+   "vy": 0.05
+  },
+  {
+   "t": 48,
+   "do": "particles",
+   "particle": "minecraft:large_smoke",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 6,
+   "spread": 0.12,
+   "pspeed": 0.02
+  },
+  {
+   "t": 48,
+   "do": "sound",
+   "id": "minecraft:entity.generic.explode",
+   "pitch": 1.6,
+   "vol": 0.8
+  }
+ ]
+}

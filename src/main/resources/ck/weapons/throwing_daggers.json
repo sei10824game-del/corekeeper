@@ -1,0 +1,106 @@
+{
+ "name_en": "Throwing Daggers",
+ "name_ja": "投げナイフ",
+ "kind": "dagger",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 11.2,
+ "speed": 0.8,
+ "reach": 0,
+ "durability": 375,
+ "enchantability": 12,
+ "use_cooldown": 8,
+ "palette": [
+  "#c8ccd8",
+  "#ffffff",
+  "#4a3a5a",
+  "#8a6a30",
+  "#a040ff"
+ ],
+ "desc_en": "Balanced daggers thrown in quick succession with a high critical chance. Left-click: Bouncing Shot - charge 1s to throw a dagger that ricochets up to 10 times for 20% more damage.",
+ "desc_ja": "素早く投げられるバランスの良い短剣。クリティカル率が高い。左クリック：バウンシングショット - 1秒溜めて最大10回跳ね返る1.2倍ダメージの短剣を投げる。",
+ "wiki": "Rare range weapon, lvl 14, 108-132 dmg, 2.5 attacks/s, durability 375, +14-19% crit. Secondary: Bouncing Shot, 1s charge, dagger bounces up to 10 times, x1.2 damage.",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 1.7,
+   "color": "#d0d4e0",
+   "style": "shard",
+   "size": 0.2,
+   "gravity": 0.01,
+   "life": 30
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.trident.throw",
+   "pitch": 1.6,
+   "vol": 0.7
+  }
+ ],
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "effect_self",
+   "effect": "minecraft:slowness",
+   "dur": 22,
+   "amp": 1
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.loading_start",
+   "pitch": 1.0,
+   "vol": 1.0
+  },
+  {
+   "from": 0,
+   "to": 19,
+   "every": 3,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#c080ff",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 0.8,
+   "dy": 1.3,
+   "n": 4,
+   "spread": 0.35,
+   "pspeed": 0
+  },
+  {
+   "t": 19,
+   "do": "particles",
+   "particle": "minecraft:flash",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 20,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 1.8,
+   "dmg": 1.2,
+   "bounce": 10,
+   "color": "#e0d0ff",
+   "style": "shard",
+   "size": 0.25,
+   "life": 100,
+   "trail": "minecraft:crit"
+  },
+  {
+   "t": 20,
+   "do": "sound",
+   "id": "minecraft:item.trident.throw",
+   "pitch": 1.2,
+   "vol": 1.0
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "corekeeper:item/atlantean_worm_sword"
+ }
+}

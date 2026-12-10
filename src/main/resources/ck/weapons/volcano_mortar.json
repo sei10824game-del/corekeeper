@@ -1,0 +1,103 @@
+{
+ "name_en": "Volcano Mortar",
+ "name_ja": "ボルケーノ迫撃砲",
+ "kind": "cannon",
+ "look": "straight",
+ "rarity": "epic",
+ "damage": 11.5,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 250,
+ "enchantability": 12,
+ "use_cooldown": 12,
+ "fire_resistant": true,
+ "palette": [
+  "#4a2a2a",
+  "#ff8040",
+  "#2a1a1a",
+  "#6a3a2a",
+  "#ffd020"
+ ],
+ "desc_en": "Lobs a molten shell up to 7 blocks away. It explodes on landing and sets its victims ablaze.",
+ "desc_ja": "溶岩の砲弾を最大7ブロック先まで撃ち上げる。着弾すると爆発し、敵を炎上させる。",
+ "wiki": "Epic gun, lvl 16, direct 22-26 + explosive 120-146, mining 24, 1.67 attacks/s, +56-68 burn damage on hit. Aims up to 7 tiles, 1-tile scatter. Found in Solarite Chest (Desert Flame Puzzle).",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 0.75,
+   "lob": true,
+   "flight": 22,
+   "gravity": 0.045,
+   "dmg": 0.2,
+   "color": "#ff5010",
+   "style": "blob",
+   "size": 0.45,
+   "life": 60,
+   "trail": "minecraft:lava",
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "aoe",
+     "radius": 1.8,
+     "dmg": 1.0,
+     "kb": 0.7,
+     "kb_up": 0.35,
+     "particle": "minecraft:explosion",
+     "n": 5,
+     "fire": 5
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:explosion",
+     "n": 3,
+     "spread": 0.54
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "dust",
+     "color": "#ff5010",
+     "psize": 1.5,
+     "n": 16,
+     "spread": 0.9
+    },
+    {
+     "t": 0,
+     "do": "sound",
+     "id": "minecraft:entity.generic.explode",
+     "pitch": 1.0,
+     "vol": 1.0
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:lava",
+     "n": 10,
+     "spread": 0.6
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.blaze.shoot",
+   "pitch": 0.6,
+   "vol": 1.0
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:flame",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 6,
+   "spread": 0.12,
+   "pspeed": 0.02
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "name_en": "Grubzooka",
+ "name_ja": "グラブバズーカ",
+ "kind": "cannon",
+ "look": "straight",
+ "rarity": "epic",
+ "damage": 11.0,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 150,
+ "enchantability": 12,
+ "use_cooldown": 30,
+ "palette": [
+  "#e0c878",
+  "#fff0b8",
+  "#7a5a30",
+  "#5a6a20",
+  "#a0d040"
+ ],
+ "desc_en": "A launcher crafted from Ghorm's remains. Fires a burrowing grub that pierces every enemy in its path and tunnels straight through soft walls.",
+ "desc_ja": "ゴームの素材から作られたランチャー。軌道上のすべての敵を貫き、柔らかい壁を掘り抜けるイモムシ弾を撃つ。",
+ "wiki": "Epic gun, lvl 9, 104-126 dmg, 0.67 attacks/s, durability 150. Grubzooka projectile: 10 tiles/s, lasts 1.1s, pierces enemies, instantly breaks dirt/sand/clay/snow/wood walls. Crafted at Ghorm Statue. Wall-breaking approximated by passing through blocks (hit_blocks false).",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 0.8,
+   "color": "#e0c878",
+   "style": "blob",
+   "size": 0.5,
+   "life": 28,
+   "pierce": 99,
+   "hit_blocks": false,
+   "trail": "minecraft:item_slime",
+   "kb": 0.5,
+   "on_tick": [
+    {
+     "from": 1,
+     "to": 28,
+     "every": 2,
+     "do": "particles",
+     "particle": "minecraft:item_slime",
+     "n": 3,
+     "spread": 0.3
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:item_slime",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 8,
+   "spread": 0.12,
+   "pspeed": 0.02
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.slime.squish",
+   "pitch": 0.6,
+   "vol": 1.0
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.firework_rocket.launch",
+   "pitch": 0.8,
+   "vol": 1.0
+  }
+ ]
+}

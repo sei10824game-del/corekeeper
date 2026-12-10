@@ -1,0 +1,60 @@
+{
+ "name_en": "Octarine Sword",
+ "name_ja": "オクタリンの剣",
+ "kind": "sword",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 11.5,
+ "speed": 1.71,
+ "reach": 0,
+ "durability": 525,
+ "enchantability": 14,
+ "use_cooldown": 20,
+ "palette": [
+  "#7a4ad8",
+  "#c0a0ff",
+  "#2a2040",
+  "#4a2a8a",
+  "#e060ff"
+ ],
+ "desc_en": "An extraordinary weapon for slaying foes. +6.7% melee attack speed.",
+ "desc_ja": "敵を倒すための並外れた武器。近接攻撃速度+6.7%。",
+ "wiki": "CK lvl 12, 193-235 dmg, 2.67/s. Lv12 rare, 16 Octarine Bars at the Octarine Anvil (Desert of Beginnings ore). 193-235 dmg, 2.5 atk/s, 350 dur, +6.7-9.8% melee attack speed (baked into speed).",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.2,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#b080ff",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.4,
+   "dy": 1.2,
+   "n": 8,
+   "spread": 0.6,
+   "spread_y": 0.25
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "minecraft:witch",
+   "at": "self",
+   "ahead": 1.5,
+   "dy": 1.2,
+   "n": 4,
+   "spread": 0.5
+  }
+ ],
+ "hit_events": [],
+ "use_events": []
+}

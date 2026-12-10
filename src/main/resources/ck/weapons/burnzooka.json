@@ -1,0 +1,107 @@
+{
+ "name_en": "Burnzooka",
+ "name_ja": "バーンバズーカ",
+ "kind": "cannon",
+ "look": "straight",
+ "rarity": "epic",
+ "damage": 12.9,
+ "speed": 1.0,
+ "reach": 0,
+ "durability": 200,
+ "enchantability": 12,
+ "use_cooldown": 30,
+ "fire_resistant": true,
+ "palette": [
+  "#e06020",
+  "#ffc060",
+  "#7a3a1a",
+  "#5a2a10",
+  "#ffe040"
+ ],
+ "desc_en": "An upgraded Grubzooka. Fires a blazing grub that bores through enemies and even stone walls, then erupts in a fiery explosion.",
+ "desc_ja": "グラブバズーカの強化版。燃えさかるイモムシ弾が敵や石の壁さえ貫き、最後に炎の爆発を起こす。",
+ "wiki": "Epic gun, lvl 16, 180-220 dmg + explosive 343-419, mining 1781, 0.67 attacks/s, durability 200. Upgrade of Grubzooka: projectile lasts 1.1s, pierces, instantly breaks dirt/stone/dark stone/larva hive/brick walls. Wall-breaking approximated by passing through blocks.",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 0.85,
+   "color": "#ff7020",
+   "style": "blob",
+   "size": 0.5,
+   "life": 28,
+   "pierce": 99,
+   "hit_blocks": false,
+   "trail": "minecraft:flame",
+   "fire": 4,
+   "kb": 0.5,
+   "on_tick": [
+    {
+     "from": 1,
+     "to": 28,
+     "every": 2,
+     "do": "particles",
+     "particle": "minecraft:flame",
+     "n": 3,
+     "spread": 0.25
+    }
+   ],
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "aoe",
+     "radius": 2.0,
+     "dmg": 1.6,
+     "kb": 0.7,
+     "kb_up": 0.35,
+     "particle": "minecraft:explosion",
+     "n": 6,
+     "fire": 4
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:explosion",
+     "n": 3,
+     "spread": 0.6
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "dust",
+     "color": "#ff5010",
+     "psize": 1.5,
+     "n": 16,
+     "spread": 1.0
+    },
+    {
+     "t": 0,
+     "do": "sound",
+     "id": "minecraft:entity.generic.explode",
+     "pitch": 1.0,
+     "vol": 1.0
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:flame",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 8,
+   "spread": 0.12,
+   "pspeed": 0.02
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.blaze.shoot",
+   "pitch": 0.8,
+   "vol": 1.0
+  }
+ ]
+}

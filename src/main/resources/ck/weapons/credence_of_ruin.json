@@ -1,0 +1,421 @@
+{
+ "name_en": "Credence of Ruin",
+ "name_ja": "クレデンス・オブ・ルイン",
+ "kind": "cannon",
+ "look": "straight",
+ "rarity": "legendary",
+ "damage": 12.3,
+ "speed": 0.5,
+ "reach": 0,
+ "durability": 0,
+ "enchantability": 12,
+ "use_cooldown": 12,
+ "fire_resistant": true,
+ "palette": [
+  "#d8d0c0",
+  "#fff4e0",
+  "#5a2a4a",
+  "#d0a030",
+  "#ff3070"
+ ],
+ "desc_en": "A legendary mortar of holy ruin. Lobs explosive shells up to 7 blocks. Left-click: Multiboom Mortar - charge 0.5s to launch a huge shell whose blast is followed by a chain of 8 explosions rippling outward.",
+ "desc_ja": "聖なる破滅の伝説の迫撃砲。爆発弾を最大7ブロック先まで撃ち上げる。左クリック：マルチブーム・モーター - 0.5秒溜めて巨大な砲弾を放ち、着弾後に8連鎖の爆発が外側へ広がる。",
+ "wiki": "Legendary gun, lvl 20, direct 27-33 + explosive 154-188 (171 base), mining 30, 1.67 attacks/s, no durability. Primary: mortar aimed up to 7 tiles with 1-tile scatter. Secondary Multiboom Mortar: 0.5s charge, big shell, central explosion 342 + up to 8 extra explosions (3 at 1 tile, then 5 at 2 tiles) consuming charges built by explosive hits (max 8, decay after 5s). Charge stacking not modelled: always 8 follow-ups, longer left-click cooldown instead. Crafted from Schematic Parchment + S.A.H.A.B.A.R.'s Mortar Housing + Void-Forged Barrel + Sanctified Firing Core.",
+ "use_events": [
+  {
+   "t": 0,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 0.75,
+   "lob": true,
+   "flight": 22,
+   "gravity": 0.045,
+   "dmg": 0.2,
+   "color": "#ffe0f0",
+   "style": "blob",
+   "size": 0.45,
+   "life": 60,
+   "trail": "minecraft:end_rod",
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "aoe",
+     "radius": 1.6,
+     "dmg": 1.0,
+     "kb": 0.7,
+     "kb_up": 0.35,
+     "particle": "minecraft:explosion",
+     "n": 4
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:explosion",
+     "n": 3,
+     "spread": 0.48
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "dust",
+     "color": "#ffe0f0",
+     "psize": 1.5,
+     "n": 16,
+     "spread": 0.8
+    },
+    {
+     "t": 0,
+     "do": "sound",
+     "id": "minecraft:entity.generic.explode",
+     "pitch": 1.0,
+     "vol": 1.0
+    }
+   ]
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:entity.firework_rocket.launch",
+   "pitch": 0.8,
+   "vol": 1.0
+  },
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:end_rod",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 5,
+   "spread": 0.12,
+   "pspeed": 0.02
+  }
+ ],
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "effect_self",
+   "effect": "minecraft:slowness",
+   "dur": 12,
+   "amp": 1
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:block.respawn_anchor.charge",
+   "pitch": 1.2,
+   "vol": 1.0
+  },
+  {
+   "from": 0,
+   "to": 9,
+   "every": 3,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ff3070",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 0.8,
+   "dy": 1.3,
+   "n": 4,
+   "spread": 0.35,
+   "pspeed": 0
+  },
+  {
+   "t": 9,
+   "do": "particles",
+   "particle": "minecraft:flash",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 10,
+   "do": "projectile",
+   "aim": "look",
+   "py": 1.45,
+   "speed": 0.75,
+   "lob": true,
+   "flight": 26,
+   "gravity": 0.045,
+   "dmg": 0.3,
+   "color": "#ff4080",
+   "style": "blob",
+   "size": 0.8,
+   "life": 70,
+   "trail": "minecraft:end_rod",
+   "on_hit": [
+    {
+     "t": 0,
+     "do": "aoe",
+     "radius": 2.5,
+     "dmg": 2.0,
+     "kb": 0.7,
+     "kb_up": 0.35,
+     "particle": "minecraft:explosion",
+     "n": 7
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "minecraft:explosion_emitter",
+     "n": 1,
+     "spread": 0.75
+    },
+    {
+     "t": 0,
+     "do": "particles",
+     "particle": "dust",
+     "color": "#ff3070",
+     "psize": 1.5,
+     "n": 16,
+     "spread": 1.25
+    },
+    {
+     "t": 0,
+     "do": "sound",
+     "id": "minecraft:entity.generic.explode",
+     "pitch": 1.0,
+     "vol": 1.0
+    },
+    {
+     "t": 0,
+     "do": "zone",
+     "ahead": 1.0,
+     "side": 0.0,
+     "radius": 1.2,
+     "delay": 6,
+     "dur": 1,
+     "every": 1,
+     "color": "#ff3070",
+     "visual": "ring",
+     "events": [
+      {
+       "do": "aoe",
+       "dmg": 1.0,
+       "kb": 0.5,
+       "kb_up": 0.3,
+       "particle": "minecraft:explosion",
+       "n": 3
+      },
+      {
+       "do": "sound",
+       "id": "minecraft:entity.generic.explode",
+       "pitch": 1.2
+      }
+     ]
+    },
+    {
+     "t": 0,
+     "do": "zone",
+     "ahead": -0.5,
+     "side": 0.87,
+     "radius": 1.2,
+     "delay": 9,
+     "dur": 1,
+     "every": 1,
+     "color": "#ff3070",
+     "visual": "ring",
+     "events": [
+      {
+       "do": "aoe",
+       "dmg": 1.0,
+       "kb": 0.5,
+       "kb_up": 0.3,
+       "particle": "minecraft:explosion",
+       "n": 3
+      },
+      {
+       "do": "sound",
+       "id": "minecraft:entity.generic.explode",
+       "pitch": 1.2
+      }
+     ]
+    },
+    {
+     "t": 0,
+     "do": "zone",
+     "ahead": -0.5,
+     "side": -0.87,
+     "radius": 1.2,
+     "delay": 12,
+     "dur": 1,
+     "every": 1,
+     "color": "#ff3070",
+     "visual": "ring",
+     "events": [
+      {
+       "do": "aoe",
+       "dmg": 1.0,
+       "kb": 0.5,
+       "kb_up": 0.3,
+       "particle": "minecraft:explosion",
+       "n": 3
+      },
+      {
+       "do": "sound",
+       "id": "minecraft:entity.generic.explode",
+       "pitch": 1.2
+      }
+     ]
+    },
+    {
+     "t": 0,
+     "do": "zone",
+     "ahead": 1.62,
+     "side": 1.18,
+     "radius": 1.2,
+     "delay": 16,
+     "dur": 1,
+     "every": 1,
+     "color": "#ff3070",
+     "visual": "ring",
+     "events": [
+      {
+       "do": "aoe",
+       "dmg": 1.0,
+       "kb": 0.5,
+       "kb_up": 0.3,
+       "particle": "minecraft:explosion",
+       "n": 3
+      },
+      {
+       "do": "sound",
+       "id": "minecraft:entity.generic.explode",
+       "pitch": 1.0
+      }
+     ]
+    },
+    {
+     "t": 0,
+     "do": "zone",
+     "ahead": -0.62,
+     "side": 1.9,
+     "radius": 1.2,
+     "delay": 19,
+     "dur": 1,
+     "every": 1,
+     "color": "#ff3070",
+     "visual": "ring",
+     "events": [
+      {
+       "do": "aoe",
+       "dmg": 1.0,
+       "kb": 0.5,
+       "kb_up": 0.3,
+       "particle": "minecraft:explosion",
+       "n": 3
+      },
+      {
+       "do": "sound",
+       "id": "minecraft:entity.generic.explode",
+       "pitch": 1.0
+      }
+     ]
+    },
+    {
+     "t": 0,
+     "do": "zone",
+     "ahead": -2.0,
+     "side": 0.0,
+     "radius": 1.2,
+     "delay": 22,
+     "dur": 1,
+     "every": 1,
+     "color": "#ff3070",
+     "visual": "ring",
+     "events": [
+      {
+       "do": "aoe",
+       "dmg": 1.0,
+       "kb": 0.5,
+       "kb_up": 0.3,
+       "particle": "minecraft:explosion",
+       "n": 3
+      },
+      {
+       "do": "sound",
+       "id": "minecraft:entity.generic.explode",
+       "pitch": 1.0
+      }
+     ]
+    },
+    {
+     "t": 0,
+     "do": "zone",
+     "ahead": -0.62,
+     "side": -1.9,
+     "radius": 1.2,
+     "delay": 25,
+     "dur": 1,
+     "every": 1,
+     "color": "#ff3070",
+     "visual": "ring",
+     "events": [
+      {
+       "do": "aoe",
+       "dmg": 1.0,
+       "kb": 0.5,
+       "kb_up": 0.3,
+       "particle": "minecraft:explosion",
+       "n": 3
+      },
+      {
+       "do": "sound",
+       "id": "minecraft:entity.generic.explode",
+       "pitch": 1.0
+      }
+     ]
+    },
+    {
+     "t": 0,
+     "do": "zone",
+     "ahead": 1.62,
+     "side": -1.18,
+     "radius": 1.2,
+     "delay": 28,
+     "dur": 1,
+     "every": 1,
+     "color": "#ff3070",
+     "visual": "ring",
+     "events": [
+      {
+       "do": "aoe",
+       "dmg": 1.0,
+       "kb": 0.5,
+       "kb_up": 0.3,
+       "particle": "minecraft:explosion",
+       "n": 3
+      },
+      {
+       "do": "sound",
+       "id": "minecraft:entity.generic.explode",
+       "pitch": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "t": 10,
+   "do": "sound",
+   "id": "minecraft:entity.firework_rocket.launch",
+   "pitch": 0.5,
+   "vol": 1.0
+  },
+  {
+   "t": 10,
+   "do": "particles",
+   "particle": "minecraft:end_rod",
+   "at": "self",
+   "ahead": 1.0,
+   "dy": 1.4,
+   "n": 12,
+   "spread": 0.12,
+   "pspeed": 0.02
+  }
+ ]
+}
