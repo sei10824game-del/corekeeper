@@ -11,7 +11,7 @@ minecraft {
     mappings channel: 'official', version: '1.20.1'
     runs {
         client { workingDirectory project.file('run'); property 'forge.logging.console.level', 'debug'; mods { corekeeper { source sourceSets.main } } }
-        server { workingDirectory project.file('run'); mods { corekeeper { source sourceSets.main } } }
+        server { workingDirectory project.file('run'); if (project.hasProperty('selftest')) jvmArg '-Dck.selftest=true'; mods { corekeeper { source sourceSets.main } } }
     }
 }
 sourceSets.main.resources { srcDir 'src/generated/resources' }
@@ -19,3 +19,10 @@ repositories { mavenCentral() }
 dependencies { minecraft 'net.minecraftforge:forge:1.20.1-47.3.0' }
 tasks.named('processResources') { filesMatching('META-INF/mods.toml') { expand version: project.version } }
 tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8'; options.release = 17 }
+
+tasks.named('processResources') { doLast {
+    def idx = new File(destinationDir, 'ck/index.txt'); idx.parentFile.mkdirs()
+    def lines = []
+    ['mobs', 'weapons'].each { k -> fileTree("src/main/resources/ck/$k").matching { include '*.json' }.each { lines << "$k/${it.name}" } }
+    idx.text = lines.sort().join('\n')
+} }

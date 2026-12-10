@@ -1,0 +1,3 @@
+{"name_en":"Copper Sword","name_ja":"銅の剣","kind":"sword","damage":5,"speed":1.8,"durability":300,"palette":["#c9794a","#f0b080","#5a3a22","#8a5a2e","#44aaff"],
+ "desc_en":"A basic sword with a quick slash.","desc_ja":"素早く斬れる基本の剣。",
+ "swing_events":[{"t":0,"do":"particles","particle":"minecraft:sweep_attack","at":"self","ahead":2,"dy":1.2,"n":1,"spread":0}]}

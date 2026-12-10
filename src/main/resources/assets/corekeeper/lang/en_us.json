@@ -1,0 +1,9 @@
+{
+ "itemGroup.corekeeper": "Core Keeper",
+ "entity.corekeeper.larva": "Larva",
+ "item.corekeeper.larva_spawn_egg": "Larva Spawn Egg",
+ "item.corekeeper.copper_sword": "Copper Sword",
+ "item.corekeeper.copper_sword.desc": "A basic sword with a quick slash.",
+ "entity.corekeeper.projectile": "Projectile",
+ "entity.corekeeper.zone": "Zone"
+}

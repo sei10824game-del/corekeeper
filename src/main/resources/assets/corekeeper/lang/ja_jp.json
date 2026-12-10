@@ -1,0 +1,7 @@
+{
+ "itemGroup.corekeeper": "Core Keeper",
+ "entity.corekeeper.larva": "ラーバ",
+ "item.corekeeper.larva_spawn_egg": "ラーバ スポーンエッグ",
+ "item.corekeeper.copper_sword": "銅の剣",
+ "item.corekeeper.copper_sword.desc": "素早く斬れる基本の剣。"
+}
