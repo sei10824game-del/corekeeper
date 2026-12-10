@@ -1,0 +1,151 @@
+{
+ "name_en": "Octarine Axe",
+ "name_ja": "オクタリンのオノ",
+ "kind": "axe",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 12,
+ "speed": 1.05,
+ "reach": 0.5,
+ "durability": 420,
+ "use_cooldown": 30,
+ "palette": [
+  "#8a5cd6",
+  "#e2ccff",
+  "#3a2a55",
+  "#5a3a9a",
+  "#ff7ad9"
+ ],
+ "desc_en": "An octarine axe that finds weak points. +critical hit chance. Right-click: Wide Slash.",
+ "desc_ja": "弱点を捉えるオクタリンのオノ。クリティカル率上昇。右クリック：ワイドスラッシュ。",
+ "wiki": "CK lvl12 rare axe, 281-343 dmg, 1.67 atk/s, dur 350, +12-18% crit chance (expected value baked into damage; no random crits in schema). Crafted: 18 Octarine Bars at Octarine Anvil; Locked Octarine Chest, Nature melody rooms. Wide Slash 0.7 s 1.4x.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.7,
+   "dy": 1.1,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#b48cff",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.0,
+   "n": 8,
+   "spread": 0.9,
+   "spread_y": 0.3
+  }
+ ],
+ "use_events": [
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.loading_start",
+   "vol": 0.8,
+   "pitch": 0.7,
+   "at": "self"
+  },
+  {
+   "from": 0,
+   "to": 13,
+   "every": 2,
+   "do": "telegraph",
+   "shape": "cone",
+   "radius": 3.8,
+   "arc": 240,
+   "color": "#b48cff",
+   "at": "self"
+  },
+  {
+   "from": 0,
+   "to": 13,
+   "every": 3,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#b48cff",
+   "psize": 1.0,
+   "at": "self",
+   "dy": 1.0,
+   "n": 4,
+   "spread": 0.6,
+   "spread_y": 0.4
+  },
+  {
+   "t": 14,
+   "do": "sound",
+   "id": "minecraft:entity.player.attack.sweep",
+   "vol": 1.0,
+   "pitch": 0.6,
+   "at": "self"
+  },
+  {
+   "t": 14,
+   "do": "melee",
+   "at": "self",
+   "range": 3.8,
+   "arc": 240,
+   "height": 2.5,
+   "dmg": 1.4,
+   "kb": 0.7,
+   "kb_up": 0.25,
+   "particle": "minecraft:sweep_attack",
+   "n": 6,
+   "spread": 1.8,
+   "hit_sound": "minecraft:entity.player.attack.strong"
+  },
+  {
+   "t": 14,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.5,
+   "side": -1.6,
+   "dy": 1.0,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 14,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.5,
+   "side": 1.6,
+   "dy": 1.0,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 15,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#b48cff",
+   "psize": 1.5,
+   "at": "self",
+   "ahead": 1.2,
+   "dy": 0.9,
+   "n": 30,
+   "spread": 2.2,
+   "spread_y": 0.3
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:enchanted_hit",
+   "at": "target",
+   "dy": 1.0,
+   "n": 10,
+   "spread": 0.4
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "name_en": "Galaxite Sledge Hammer",
+ "name_ja": "ガラクサイトの大型ハンマー",
+ "kind": "hammer",
+ "look": "straight",
+ "rarity": "common",
+ "damage": 5.5,
+ "speed": 0.9,
+ "reach": 0,
+ "durability": 720,
+ "palette": [
+  "#cfe04a",
+  "#f6ffb0",
+  "#6b4a2b",
+  "#4a3a2a",
+  "#ffffff"
+ ],
+ "desc_en": "A galaxite sledge hammer. A mining tool that smashes walls in a 3x3 area; also a clumsy but heavy weapon.",
+ "desc_ja": "ガラクサイトの大型ハンマー。3x3の壁を砕く採掘道具だが、重い武器としても使える。",
+ "wiki": "CK lvl14 sledge hammer (tool), melee damage 79-95, durability 600. Damages walls in a 3x3 area (mining not reproduced; this mod item is a weapon). Ground-impact dust on swing.",
+ "swing_events": [
+  {
+   "t": 3,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#cfe04a",
+   "psize": 1.4,
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 0.2,
+   "n": 8,
+   "spread": 0.6,
+   "spread_y": 0.1
+  },
+  {
+   "t": 3,
+   "do": "particles",
+   "particle": "minecraft:poof",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 0.1,
+   "n": 3,
+   "spread": 0.4
+  }
+ ]
+}

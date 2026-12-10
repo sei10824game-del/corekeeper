@@ -64,6 +64,7 @@ public final class Actions {
 
     public static void run(Ctx c, JsonObject e) {
         String kind = s(e, "do", "");
+        if (e.has("chance") && Math.random() > e.get("chance").getAsDouble()) return;
         try {
             switch (kind) {
                 case "melee" -> melee(c, e);

@@ -1,0 +1,185 @@
+{
+ "name_en": "Pandorium Axe",
+ "name_ja": "パンドリウムのオノ",
+ "kind": "axe",
+ "look": "double",
+ "rarity": "rare",
+ "damage": 14,
+ "speed": 1.05,
+ "reach": 0.5,
+ "durability": 420,
+ "use_cooldown": 36,
+ "palette": [
+  "#3fd6c0",
+  "#c8fff4",
+  "#2a2440",
+  "#7a3fa8",
+  "#ff4fd8"
+ ],
+ "desc_en": "An axe of unstable pandorium. Hits inflict random afflictions. Right-click: stronger Wide Slash (1.8x).",
+ "desc_ja": "不安定なパンドリウムのオノ。攻撃でランダムな状態異常を与える。右クリック：強化ワイドスラッシュ（1.8倍）。",
+ "wiki": "CK lvl17 rare axe, 372-454 dmg, 1.67 atk/s, dur 350. Crafted at Rift Statue (25 Pandorium Bar + 20 Cytoplasm). On hit: 50% nothing, 12.5% each burn 8.4 s / -75% healing 15 s / stun 2 s / slow 4 s. Schema has no random chance -> every hit applies a light mix (2 s fire, Slowness I 3 s, Weakness 4 s). Wide Slash 0.9 s charge, 1.8x.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.7,
+   "dy": 1.1,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#3fd6c0",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.0,
+   "n": 8,
+   "spread": 0.9,
+   "spread_y": 0.3
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "minecraft:witch",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.0,
+   "n": 5,
+   "spread": 0.8
+  }
+ ],
+ "use_events": [
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.loading_start",
+   "vol": 0.8,
+   "pitch": 0.7,
+   "at": "self"
+  },
+  {
+   "from": 0,
+   "to": 17,
+   "every": 2,
+   "do": "telegraph",
+   "shape": "cone",
+   "radius": 3.8,
+   "arc": 240,
+   "color": "#ff4fd8",
+   "at": "self"
+  },
+  {
+   "from": 0,
+   "to": 17,
+   "every": 3,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ff4fd8",
+   "psize": 1.0,
+   "at": "self",
+   "dy": 1.0,
+   "n": 4,
+   "spread": 0.6,
+   "spread_y": 0.4
+  },
+  {
+   "t": 18,
+   "do": "sound",
+   "id": "minecraft:entity.player.attack.sweep",
+   "vol": 1.0,
+   "pitch": 0.6,
+   "at": "self"
+  },
+  {
+   "t": 18,
+   "do": "melee",
+   "at": "self",
+   "range": 3.8,
+   "arc": 240,
+   "height": 2.5,
+   "dmg": 1.8,
+   "kb": 0.7,
+   "kb_up": 0.25,
+   "particle": "minecraft:sweep_attack",
+   "n": 6,
+   "spread": 1.8,
+   "hit_sound": "minecraft:entity.player.attack.strong",
+   "fire": 2,
+   "effects": [
+    {
+     "effect": "minecraft:slowness",
+     "dur": 60,
+     "amp": 1
+    }
+   ]
+  },
+  {
+   "t": 18,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.5,
+   "side": -1.6,
+   "dy": 1.0,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 18,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.5,
+   "side": 1.6,
+   "dy": 1.0,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 19,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#ff4fd8",
+   "psize": 1.5,
+   "at": "self",
+   "ahead": 1.2,
+   "dy": 0.9,
+   "n": 30,
+   "spread": 2.2,
+   "spread_y": 0.3
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "at": "target",
+   "radius": 0.5,
+   "height": 2,
+   "dmg": 0,
+   "kb": 0.0,
+   "kb_up": 0.0,
+   "particle": "minecraft:witch",
+   "n": 8,
+   "fire": 2,
+   "effects": [
+    {
+     "effect": "minecraft:slowness",
+     "dur": 60,
+     "amp": 0
+    },
+    {
+     "effect": "minecraft:weakness",
+     "dur": 80,
+     "amp": 0
+    }
+   ]
+  }
+ ]
+}

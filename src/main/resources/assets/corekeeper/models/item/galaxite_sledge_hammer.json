@@ -1,0 +1,6 @@
+{
+ "parent": "minecraft:item/handheld",
+ "textures": {
+  "layer0": "corekeeper:item/galaxite_sledge_hammer"
+ }
+}

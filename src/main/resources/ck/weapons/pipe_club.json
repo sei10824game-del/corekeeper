@@ -1,0 +1,68 @@
+{
+ "name_en": "Pipe Club",
+ "name_ja": "パイプクラブ",
+ "kind": "mace",
+ "look": "straight",
+ "rarity": "rare",
+ "damage": 11,
+ "speed": 0.8,
+ "reach": 0.5,
+ "durability": 210,
+ "use_cooldown": 20,
+ "palette": [
+  "#8a9097",
+  "#d2d8dc",
+  "#7d848b",
+  "#5a5f66",
+  "#c9a440"
+ ],
+ "desc_en": "A length of lead pipe from another facility. Very slow, very heavy; sends enemies flying.",
+ "desc_ja": "別の施設から流れ着いた鉛管。とても遅いが非常に重く、敵を吹き飛ばす。",
+ "wiki": "CK lvl8 rare club (Abiotic Factor crossover), 269-327 dmg, 1.25 atk/s, dur 175, +36-60% chance to knockback (always-on strong knockback). Office Crates / Abiotic Factor Facility table.",
+ "swing_events": [
+  {
+   "t": 2,
+   "do": "particles",
+   "particle": "minecraft:crit",
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 0.6,
+   "n": 6,
+   "spread": 0.5
+  },
+  {
+   "t": 2,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#a0a6ad",
+   "psize": 1.3,
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 0.8,
+   "n": 6,
+   "spread": 0.6
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "at": "target",
+   "radius": 0.5,
+   "height": 2,
+   "dmg": 0,
+   "kb": 1.1,
+   "kb_up": 0.35,
+   "particle": "minecraft:crit",
+   "n": 8
+  },
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:block.anvil.land",
+   "vol": 0.35,
+   "pitch": 1.8,
+   "at": "target"
+  }
+ ]
+}

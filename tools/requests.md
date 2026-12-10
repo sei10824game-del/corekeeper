@@ -1,0 +1,2 @@
+- [weapons/heavy melee] Event param `"chance":0.0-1.0` (run the event only with that probability). Needed for CK on-hit procs: knockback chance (anchor_axe, *_club), Pandorium Axe random condition (pick 1 of 4 at 12.5% each), crit chance. Currently approximated as always-on, weaker effects.
+- [weapons/heavy melee] Hold-to-charge right-click (release fires `use_events` scaled by charge time) for Wide Slash (axes) / Hazard Trail (clubs, 2/4/6 segments by 0.5/1.0/1.5 s). Currently a fixed full-charge timeline after click.

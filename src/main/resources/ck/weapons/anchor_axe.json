@@ -1,0 +1,154 @@
+{
+ "name_en": "Anchor Axe",
+ "name_ja": "錨のオノ",
+ "kind": "axe",
+ "look": "double",
+ "rarity": "rare",
+ "damage": 12,
+ "speed": 1.05,
+ "reach": 0.5,
+ "durability": 420,
+ "use_cooldown": 30,
+ "palette": [
+  "#56626b",
+  "#b4c4ce",
+  "#2e3a44",
+  "#b56a32",
+  "#3fa0c8"
+ ],
+ "desc_en": "A ship's anchor forged into an axe. Heavy blows knock enemies back. Right-click: Wide Slash.",
+ "desc_ja": "船の錨を斧に鍛え直したもの。重い一撃で敵を吹き飛ばす。右クリック：ワイドスラッシュ。",
+ "wiki": "CK lvl13 rare axe, 290-354 dmg, 1.67 atk/s, dur 350, +31-43% crit damage (baked), +42-55% chance to knockback on melee hit (always-on medium knockback here). Drops from Omoroth the Sea Titan; Sunken Sea / Forlorn Metropolis chests. Wide Slash 0.7 s 1.4x.",
+ "swing_events": [
+  {
+   "t": 0,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.7,
+   "dy": 1.1,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 1,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#3fa0c8",
+   "psize": 1.2,
+   "at": "self",
+   "ahead": 1.6,
+   "dy": 1.0,
+   "n": 8,
+   "spread": 0.9,
+   "spread_y": 0.3
+  }
+ ],
+ "use_events": [
+  {
+   "t": 0,
+   "do": "sound",
+   "id": "minecraft:item.crossbow.loading_start",
+   "vol": 0.8,
+   "pitch": 0.7,
+   "at": "self"
+  },
+  {
+   "from": 0,
+   "to": 13,
+   "every": 2,
+   "do": "telegraph",
+   "shape": "cone",
+   "radius": 3.8,
+   "arc": 240,
+   "color": "#3fa0c8",
+   "at": "self"
+  },
+  {
+   "from": 0,
+   "to": 13,
+   "every": 3,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#3fa0c8",
+   "psize": 1.0,
+   "at": "self",
+   "dy": 1.0,
+   "n": 4,
+   "spread": 0.6,
+   "spread_y": 0.4
+  },
+  {
+   "t": 14,
+   "do": "sound",
+   "id": "minecraft:entity.player.attack.sweep",
+   "vol": 1.0,
+   "pitch": 0.6,
+   "at": "self"
+  },
+  {
+   "t": 14,
+   "do": "melee",
+   "at": "self",
+   "range": 3.8,
+   "arc": 240,
+   "height": 2.5,
+   "dmg": 1.4,
+   "kb": 1.1,
+   "kb_up": 0.35,
+   "particle": "minecraft:sweep_attack",
+   "n": 6,
+   "spread": 1.8,
+   "hit_sound": "minecraft:entity.player.attack.strong"
+  },
+  {
+   "t": 14,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.5,
+   "side": -1.6,
+   "dy": 1.0,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 14,
+   "do": "particles",
+   "particle": "minecraft:sweep_attack",
+   "at": "self",
+   "ahead": 1.5,
+   "side": 1.6,
+   "dy": 1.0,
+   "n": 1,
+   "spread": 0
+  },
+  {
+   "t": 15,
+   "do": "particles",
+   "particle": "dust",
+   "color": "#3fa0c8",
+   "psize": 1.5,
+   "at": "self",
+   "ahead": 1.2,
+   "dy": 0.9,
+   "n": 30,
+   "spread": 2.2,
+   "spread_y": 0.3
+  }
+ ],
+ "hit_events": [
+  {
+   "t": 0,
+   "do": "aoe",
+   "at": "target",
+   "radius": 0.5,
+   "height": 2,
+   "dmg": 0,
+   "kb": 0.9,
+   "kb_up": 0.3,
+   "particle": "minecraft:splash",
+   "n": 12
+  }
+ ]
+}
