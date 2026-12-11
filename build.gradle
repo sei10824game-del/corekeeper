@@ -12,6 +12,7 @@ minecraft {
     runs {
         client { workingDirectory project.file('run'); property 'forge.logging.console.level', 'debug'; mods { corekeeper { source sourceSets.main } } }
         server { workingDirectory project.file('run'); if (project.hasProperty('selftest')) jvmArg '-Dck.selftest=true'; mods { corekeeper { source sourceSets.main } } }
+        gameTestServer { workingDirectory project.file('run'); property 'forge.enabledGameTestNamespaces', 'corekeeper'; jvmArg '-Dck.selftest=true'; mods { corekeeper { source sourceSets.main } } }
     }
 }
 sourceSets.main.resources { srcDir 'src/generated/resources' }

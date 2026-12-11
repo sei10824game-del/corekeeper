@@ -62,6 +62,8 @@ public final class Defs {
         public double health = 20, armor = 0, damage = 3, speed = 0.25, knockback_resist = 0, follow_range = 32, scale = 1, hover_height = 0;
         public float width = 0.8f, height = 1f;
         public boolean boss = false, fire_immune = false, no_knockback = false, water_breathing = false;
+        public boolean neutral = false; // only fights back after being hurt
+        public boolean docile = false;  // never picks a target (wanders only)
         public int xp = 5, global_cooldown = 10;
         public double[] keep_distance = null; // [min,max] preferred range, kiting
         public double[] phase_hp = {};

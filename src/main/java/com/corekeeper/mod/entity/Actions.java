@@ -213,6 +213,7 @@ public final class Actions {
 
     static void move(Ctx c, JsonObject e) {
         LivingEntity m = c.caster; if (m == null) return;
+        if (m instanceof CKMob cm && cm.moveStopped) return; // lunge already ended on hit
         double sp = d(e, "speed", 0.8), vy = d(e, "vy", Double.NaN);
         Vec3 dir = switch (s(e, "dir", "facing")) {
             case "target" -> c.target != null ? c.target.position().subtract(m.position()).multiply(1, 0, 1).normalize() : c.fwd();
@@ -230,7 +231,11 @@ public final class Actions {
         }
         m.hasImpulse = true; m.hurtMarked = true;
         if (b(e, "hit", false)) { // damaging dash: hit foes touched this tick
-            for (LivingEntity v : foesIn(c, m.getBoundingBox().inflate(d(e, "hit_r", 0.6)))) hit(c, e, v, m.position());
+            boolean any = false;
+            for (LivingEntity v : foesIn(c, m.getBoundingBox().inflate(d(e, "hit_r", 0.6)))) any |= hit(c, e, v, m.position());
+            if (any && b(e, "stop_on_hit", false) && m instanceof CKMob cm) { // end the lunge early (CK slime leap)
+                cm.moveStopped = true; Vec3 v = m.getDeltaMovement(); m.setDeltaMovement(v.x * 0.1, v.y, v.z * 0.1);
+            }
         }
     }
 

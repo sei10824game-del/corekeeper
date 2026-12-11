@@ -27,6 +27,7 @@ Hitbox = `width`,`height` (blocks, NOT scaled by model; `scale` multiplies both 
  "wiki":"short research notes", 
  "health":24,"armor":0,"damage":4,"speed":0.22,"knockback_resist":0,"follow_range":32,
  "width":1.0,"height":0.7,"boss":false,"fire_immune":false,"no_knockback":false,"water_breathing":false,
+ "neutral":false,"docile":false,   // neutral = attacks only after being hurt; docile = never targets (category "passive", no attacks)
  "xp":5,"global_cooldown":10,"hover_height":0,"keep_distance":[min,max],
  "phase_hp":[0.66,0.33],
  "model":{"head":"head","parts":[PART...]},
@@ -66,7 +67,7 @@ Any event may carry `"chance":0.0-1.0`. Timing: `"t":N` (once at tick N) or `"fr
 | `aoe` | `radius`,`inner`(ring hole),`height`, hit params, `particle`(ring),`n`,`sound` |
 | `line` | `length`,`width`,`aim`(toward target), hit params, `particle`,`step` (beam / charge path / sweeping laser) |
 | `projectile` | `count`,`spread`(deg between shots),`speed`,`aim`(`target|facing|look|up|down|ring|random|sky_target`),`lob`+`flight`+`gravity` (arc onto target),`homing`(0-1),`gravity`,`drag`,`life`,`pierce`,`bounce`,`size`,`color`,`style`(`orb|shard|bolt|arrow|blob|none`),`trail`(particle id),`py`(spawn height),`inaccuracy`,`rot`,`spin`(ring patterns),`area`/`height` for `sky_target` rain, hit params for direct hit, `on_hit`:[events at impact, e.g. aoe/zone/summon], `on_tick`:[events while flying], `sound` |
-| `move` | `dir`(`facing|target|away|left|right|up`),`speed`,`vy`,`leap_to_target`+`flight` (jump onto target), `hit`+`hit_r` (damaging dash) + hit params; use in sequences (`from..to`) for charges/lunges |
+| `move` | `dir`(`facing|target|away|left|right|up`),`speed`,`vy`,`leap_to_target`+`flight` (jump onto target), `hit`+`hit_r` (damaging dash) + hit params, `stop_on_hit` (end the lunge once it lands a hit); use in sequences (`from..to`) for charges/lunges |
 | `teleport` | `to`(`behind_target|near_target|random|target`),`dist`,`particle` |
 | `summon` | `mob`(`corekeeper:id` or vanilla id),`count`,`radius`,`max_alive`,`lifetime`(ticks) |
 | `zone` | `radius`,`dur`,`delay`(arming time, shows telegraph ring),`every`,`color`,`visual`(`ring|fill|none`),`events`:[events run at the zone each interval, e.g. `{"do":"aoe","dmg":0.4,"effect":"minecraft:poison"}`] — poison pools, fire patches, delayed spikes |

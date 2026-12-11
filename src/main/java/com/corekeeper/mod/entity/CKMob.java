@@ -41,6 +41,7 @@ public class CKMob extends Monster {
     public final MobDef def;
     public UUID ownerUUID, summonerUUID; public boolean summoned; public int ticksToLive = -1, invulTicks;
     int atkT, globalCd; int[] cd; Vec3 lockedPos; int lastPhase = 0;
+    public boolean moveStopped; // set by a stop_on_hit move; cleared when the attack ends
     final ServerBossEvent bar;
     // client animation
     public int clientAtkStart; int clientLastAtk = -1;
@@ -85,8 +86,9 @@ public class CKMob extends Monster {
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        if (def.docile) return;
         targetSelector.addGoal(1, new HurtByTargetGoal(this, CKMob.class));
-        targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, false, false, e -> Actions.isFoe(this, e)));
+        if (!def.neutral) targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, false, false, e -> Actions.isFoe(this, e)));
     }
 
     @Override public boolean fireImmune() { return def != null && def.fire_immune || super.fireImmune(); }
@@ -174,7 +176,7 @@ public class CKMob extends Monster {
     }
 
     public void startAttack(int i, LivingEntity target) {
-        entityData.set(ATK, i); atkT = 0; lockedPos = target != null ? target.position() : position();
+        entityData.set(ATK, i); atkT = 0; moveStopped = false; lockedPos = target != null ? target.position() : position();
         getNavigation().stop();
         if (target != null) faceToward(target);
     }
@@ -185,7 +187,7 @@ public class CKMob extends Monster {
         if (target != null && atkT <= faceUntil && !burrowed()) faceToward(target);
         if (a.stop_move) { getNavigation().stop(); Vec3 dm = getDeltaMovement(); setDeltaMovement(dm.x * 0.2, dm.y, dm.z * 0.2); }
         Actions.tickEvents(ctx(target), a.events, atkT);
-        if (++atkT >= a.duration) { cd[i] = a.cooldown; globalCd = def.global_cooldown; entityData.set(ATK, -1); atkT = 0; }
+        if (++atkT >= a.duration) { moveStopped = false; cd[i] = a.cooldown; globalCd = def.global_cooldown; entityData.set(ATK, -1); atkT = 0; }
     }
     static int firstEventTick(AttackDef a) { int m = a.duration; for (JsonObject e : a.events) m = Math.min(m, e.has("t") ? e.get("t").getAsInt() : e.has("from") ? e.get("from").getAsInt() : m); return m; }
 

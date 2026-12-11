@@ -1,0 +1,30 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Validate mob/weapon JSON
+        run: python3 tools/validate.py
+      - name: Build jar
+        # gradle.properties points at a local JDK path; use the runner's JDK 17 instead
+        run: chmod +x gradlew && ./gradlew build --no-daemon -Dorg.gradle.java.home="$JAVA_HOME" -Porg.gradle.java.installations.paths="$JAVA_HOME"
+      - name: Self-test (spawn every mob and run every attack)
+        run: |
+          ./gradlew runGameTestServer --no-daemon -Dorg.gradle.java.home="$JAVA_HOME" -Porg.gradle.java.installations.paths="$JAVA_HOME" 2>&1 | tee selftest.log | tail -40
+          grep -q "SELFTEST DONE" selftest.log
+          grep "SELFTEST DONE" selftest.log | grep -q "failures=0"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corekeeper-mod
+          path: |
+            build/libs/*.jar
+            selftest.log
