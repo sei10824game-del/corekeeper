@@ -18,7 +18,9 @@ jobs:
         run: chmod +x gradlew && ./gradlew build --no-daemon -Dorg.gradle.java.home="$JAVA_HOME" -Porg.gradle.java.installations.paths="$JAVA_HOME"
       - name: Self-test (spawn every mob and run every attack)
         run: |
-          ./gradlew runGameTestServer --no-daemon -Dorg.gradle.java.home="$JAVA_HOME" -Porg.gradle.java.installations.paths="$JAVA_HOME" 2>&1 | tee selftest.log | tail -40
+          ./gradlew runGameTestServer --no-daemon -Dorg.gradle.java.home="$JAVA_HOME" -Porg.gradle.java.installations.paths="$JAVA_HOME" > selftest.log 2>&1 || true
+          grep -A12 "SELFTEST FAIL" selftest.log | head -60 || true
+          grep "SELFTEST DONE" selftest.log || tail -60 selftest.log
           grep -q "SELFTEST DONE" selftest.log
           grep "SELFTEST DONE" selftest.log | grep -q "failures=0"
       - uses: actions/upload-artifact@v4
