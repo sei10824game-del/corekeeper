@@ -55,6 +55,7 @@ public class CKMob extends Monster {
         if (def.movement.equals("fly") || def.movement.equals("hover")) { this.moveControl = new FlyingMoveControl(this, 20, true); this.setNoGravity(true); }
         if (def.fire_immune) { /* handled in fireImmune() */ }
         if (def.boss) this.setPersistenceRequired();
+        if (!level.isClientSide) registerTargetGoals();
     }
 
     public static AttributeSupplier.Builder attrs(MobDef d) {
@@ -86,6 +87,10 @@ public class CKMob extends Monster {
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+        // target goals are added in the constructor: def is still null while Mob's constructor runs this
+    }
+
+    void registerTargetGoals() {
         if (def.docile) return;
         targetSelector.addGoal(1, new HurtByTargetGoal(this, CKMob.class));
         if (!def.neutral) targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, LivingEntity.class, 10, false, false, e -> Actions.isFoe(this, e)));
